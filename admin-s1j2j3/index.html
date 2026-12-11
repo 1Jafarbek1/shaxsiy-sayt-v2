@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- admin-s1j2j3/index.html: yozish paneli sahifasi (faqat siz uchun).
+     Manzil: sayt-manzilingiz/admin (yoki /admin-s1j2j3/).
+     Ekran mazmunini admin.js va views/ papkasidagi fayllar chizadi.
+     Qidiruv tizimlariga tushmasligi uchun "noindex" qoʻyilgan va robots.txt da yopilgan. -->
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Boshqaruv paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>(function(){try{var t=localStorage.getItem("th");if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="../">Saytga qaytish</a>
+  <button class="ib" id="th" type="button" aria-label="Kun va tun rejimini almashtirish"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<!-- Umumiy yordamchilar (sayt bilan bir xil fayllar). -->
+<script src="../js/common.js"></script>
+<!-- Ijtimoiy tarmoq belgilari va standart sozlamalar (koʻrinishni oldindan koʻrsatish uchun). -->
+<script src="../js/social-icons.js"></script>
+<script src="../js/social.js"></script>
+<!-- Panelning oʻz qismlari. -->
+<script src="lib/ui.js"></script>
+<script src="lib/store.js"></script>
+<script src="views/posts.js"></script>
+<script src="views/activity.js"></script>
+<script src="views/achievements.js"></script>
+<script src="views/social.js"></script>
+<script src="views/settings.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- index.html: saytning yagona sahifa skeleti (sarlavha va menyu).
+     Sahifalarning mazmunini js/app.js chizadi, dizayn esa css/site.css da.
+     Manzillar endi "#/maqolalar" emas, oddiy "/maqolalar" koʻrinishida (SEO uchun qulay). -->
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ja'far ibn Jurabek — shaxsiy sayt</title>
+<meta name="description" content="Ja'far ibn Jurabekning shaxsiy sayti: maqolalar, sheʼrlar, xotira, kitoblar, ijtimoiy faollik va yutuqlar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jafaribnjurabek.netlify.app/">
+
+<!-- Ijtimoiy tarmoqlarda havola chiroyli koʻrinishi uchun meta teglar.
+     JavaScript har bir sahifada ularni oʻsha sahifa maʼlumotiga almashtiradi. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ja'far ibn Jurabek">
+<meta property="og:title" content="Ja'far ibn Jurabek — shaxsiy sayt">
+<meta property="og:description" content="Maqolalar, sheʼrlar, xotira, kitoblar, ijtimoiy faollik va yutuqlar.">
+<meta property="og:url" content="https://jafaribnjurabek.netlify.app/">
+<meta property="og:image" content="https://jafaribnjurabek.netlify.app/images/og-cover.jpg">
+<meta property="og:image:alt" content="Ja'far ibn Jurabek ishtirok etgan tantanali tadbir surati">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ja'far ibn Jurabek — shaxsiy sayt">
+<meta name="twitter:description" content="Maqolalar, sheʼrlar, xotira, kitoblar, ijtimoiy faollik va yutuqlar.">
+<meta name="twitter:image" content="https://jafaribnjurabek.netlify.app/images/og-cover.jpg">
+<meta name="theme-color" content="#B9FF66">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<!-- Sahifa ochilishidan oldin tanlangan rejim (kun/tun) qoʻyiladi, shunda rang "sakramaydi". -->
+<script>(function(){try{var t=localStorage.getItem("th");if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<!-- Tuzilgan maʼlumot (structured data): qidiruv tizimlariga sayt egasini tanishtiradi.
+     Faqat haqiqiy maʼlumot ishlatiladi, u js/app.js da yangilanadi. -->
+<script type="application/ld+json" id="ld-json">{"@context":"https://schema.org","@type":"WebSite","name":"Ja'far ibn Jurabek","url":"https://jafaribnjurabek.netlify.app/","inLanguage":"uz"}</script>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<a class="skip" href="#app">Asosiy qismga oʻtish</a>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<header class="hd" id="hd"><div class="wrap hb">
+<a class="brand" href="/"><svg viewBox="-40 -40 80 80" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M0-34C4-10 10-4 34 0C10 4 4 10 0 34C-4 10-10 4-34 0C-10-4-4-10 0-34Z"/></svg><span id="brand"></span></a>
+<nav id="nv" aria-label="Asosiy menyu"></nav>
+<div class="ha"><a class="btn sm ghost sbtn" href="/qidiruv" aria-label="Qidirish" title="Qidirish"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span class="sbl">Qidirish</span></a>
+<button class="ib theme" id="th" type="button" aria-label="Kun va tun rejimini almashtirish"><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button class="ib" id="mb" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="nv"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></div></header>
+<main id="app" tabindex="-1"><div class="ld" role="status" aria-live="polite"><svg class="spin" viewBox="-40 -40 80 80" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M0-34C4-10 10-4 34 0C10 4 4 10 0 34C-4 10-10 4-34 0C-10-4-4-10 0-34Z"/></svg><p>Yuklanmoqda…</p><p class="ld2" hidden>Internet sekin ishlayapti. Biroz kuting…</p><span class="lbar"><i></i></span></div></main>
+<footer id="ft"></footer>
+<button class="totop" id="tt" type="button" aria-label="Tepaga qaytish" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<noscript><p class="wrap">Saytni koʻrish uchun brauzerda JavaScript yoqilgan boʻlishi kerak. Yozuvlar va sahifalar shu tufayli chiziladi.</p></noscript>
+<script src="/js/common.js"></script>
+<script src="/js/social-icons.js"></script>
+<script src="/js/social.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

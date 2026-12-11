@@ -1,0 +1,10 @@
+# robots.txt: qidiruv tizimlari (Google, Yandex) uchun koʻrsatma.
+User-agent: *
+Allow: /
+
+# Admin panel qidiruvga tushmasin.
+Disallow: /admin-s1j2j3/
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://jafaribnjurabek.netlify.app/sitemap.xml
