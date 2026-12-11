@@ -105,9 +105,11 @@ function homePage() {
       <p class="acts"><a class="btn" href="/maqolalar">Maqolalarni oʻqish</a><a class="btn ghost" href="/haqimda">Men haqimda</a></p>
     </div><div>${IL}</div></section>`;
 
-  const stats = `<section class="wrap stats rv" aria-label="Yozuvlar soni">${Object.entries(TYPES)
+  // Yozuvlar soni: toʻrtta yozuv boʻlimi hamda "Ijtimoiy faollik" va "Yutuqlar"
+  // bitta qatorda koʻrsatiladi. Har bir son oʻz boʻlimiga havola boʻladi.
+  const stats = `<section class="wrap stats rv" aria-label="Yozuvlar va natijalar soni">${Object.entries(TYPES)
     .map(([key, type]) => `<a href="/${type.sec}"><b>${countOf(key)}</b><span>${esc(type.label)}</span></a>`)
-    .join("")}</section>`;
+    .join("")}<a href="/faollik"><b>${publishedActivity().length}</b><span>Ijtimoiy faollik</span></a><a href="/yutuqlar"><b>${publishedAchievements().length}</b><span>Yutuqlar</span></a></section>`;
 
   // Boʻlimlar qatori: toʻrtta yozuv boʻlimi, "Ijtimoiy faollik" va "Yutuqlar".
   // Hammasi bir xil oʻlchamdagi qutilar: qatorlar va ustunlar bir tekis turadi.
@@ -604,6 +606,9 @@ function navHtml(parts) {
   links.push(`<a href="/faollik"${current("faollik")}>Ijtimoiy faollik</a>`);
   links.push(`<a href="/yutuqlar"${current("yutuqlar")}>Yutuqlar</a>`);
   links.push(`<a href="/haqimda"${current("haqimda")}>Men haqimda</a>`);
+  // Tor ekranda qidiruv belgisi sarlavhaga sigʻmaydi, shuning uchun u menyu
+  // ichida alohida havola boʻlib chiqadi (keng ekranda koʻrinmaydi).
+  links.push(`<a class="mq" href="/qidiruv"${current("qidiruv")}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>Qidirish</a>`);
   return links.join("");
 }
 

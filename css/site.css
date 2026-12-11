@@ -24,6 +24,8 @@ main{outline:none;display:block;padding-bottom:5rem}
 .ha{display:flex;align-items:center;gap:.7rem;justify-self:end}
 nav{display:flex;gap:2rem}nav a{text-decoration:none;font-size:1.02rem;padding:.2rem 0 .35rem}
 .hd nav{gap:1.5rem;justify-content:center}
+/* Telefonda menyu ichida chiqadigan qidiruv havolasi keng ekranda yashiriladi. */
+.hd nav a.mq{display:none}
 /* Qidiruv tugmasi faqat lupa belgisi boʻlib turadi (uslubi pastda, .btn.sbtn). */
 /* Menyuda 7 ta havola bor: oʻrta kenglikdagi ekranlarda ular bir qatorga sigishi uchun
    oraliq biroz kichraytiriladi (pastda 1100px dan tor ekranda menyu yashiriladi). */
@@ -50,12 +52,16 @@ h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.025em;margin:0}
 .acts{display:flex;gap:.8rem;flex-wrap:wrap;margin:0}
 .il{width:100%;height:auto;max-height:30rem}.il .o{fill:none;stroke:var(--ink);stroke-width:2}.il .k{fill:var(--ink)}
 .il .l{fill:var(--acc);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.il .q{fill:#191A23;font:700 150px var(--ui)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1rem}
-.stats a{display:flex;flex-direction:column;padding:1.2rem 1.4rem;border-top:2px solid var(--ink);text-decoration:none;transition:background .2s}
-.stats a:hover{background:var(--sf)}.stats b{font-size:2.4rem;line-height:1;letter-spacing:-.03em}.stats span{color:var(--mu);margin-top:.3rem}
+/* Yozuvlar soni: olti koʻrsatkich bir qatorda (Maqolalar, Sheʼrlar, Xotira,
+   Kitoblar, Ijtimoiy faollik, Yutuqlar). */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-bottom:1rem}
+.stats a{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;padding:1.1rem 1.2rem;border-top:2px solid var(--ink);text-decoration:none;border-radius:0 0 14px 14px;transition:background .25s,transform .25s}
+.stats a:hover{background:var(--sf)}.stats b{font-size:2.3rem;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stats span{color:var(--mu);margin-top:.4rem;font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}
+/* Oʻrta kenglikdagi ekran: olti koʻrsatkich uchga boʻlinadi (ikki qator). */
+@media (max-width:1100px){.stats{grid-template-columns:repeat(3,1fr);gap:.9rem}}
 section.s{margin-top:6rem}
 .sh{display:flex;align-items:center;gap:2.5rem;margin-bottom:2.5rem}.sh h2{font-size:clamp(1.9rem,3.4vw,2.5rem);flex:none}.sh p{margin:0;max-width:34rem;color:var(--mu)}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
 .sc,.pc,.dk,.ac,.poem{border:1px solid var(--bd);border-radius:var(--r);box-shadow:0 5px 0 var(--sh)}
 .sc{display:flex;flex-direction:column;gap:.7rem;padding:2.2rem;min-height:15rem;background:var(--cd);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .sc:hover,.pc:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--sh)}
@@ -119,18 +125,19 @@ footer{padding:0}.ft{background:var(--dk);color:#fff;border-radius:var(--r) var(
 .ft nav{flex-wrap:wrap}
 .fl{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid #3A3D52;color:#C4C6D2;font-size:.95rem}.fl a{color:var(--acc)}.fl span:first-child{margin-right:auto}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.rv.in{opacity:1}
-@media (max-width:1000px){.hero{grid-template-columns:1fr;padding-top:2rem}.il{max-height:20rem}.pgrid{grid-template-columns:1fr 1fr}.poem,.ab{grid-template-columns:1fr}.sh{flex-direction:column;align-items:flex-start;gap:1rem}}
+@media (max-width:1000px){.hero{grid-template-columns:1fr;padding-top:2rem}.il{max-height:20rem}.pgrid,.sg{grid-template-columns:1fr 1fr}.poem,.ab{grid-template-columns:1fr}.sh{flex-direction:column;align-items:flex-start;gap:1rem}}
 /* 1000px dan tor ekranda menyu tugma orqasiga yashiriladi:
    shunda sarlavha va menyu bir qatorga sigʻmay, sahifa yon tomonga surilmaydi. */
 @media (max-width:1099px){.hb{grid-template-columns:minmax(0,1fr) auto}.hd nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:.2rem;padding:.8rem 20px 1.2rem;background:var(--bg);border-bottom:1px solid var(--ln)}
-.hd[data-open] nav{display:flex}.hd nav a{padding:.7rem 0}#mb{display:grid}.sbtn{display:none}}
-@media (max-width:700px){:root{--r:28px}body{font-size:1rem}.sg,.pgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.sc{padding:1.5rem;min-height:13rem}.lb{font-size:1.35rem}
+.hd[data-open] nav{display:flex}.hd nav a{padding:.7rem 0}#mb{display:grid}.sbtn{display:none}
+.hd nav a.mq{display:flex;align-items:center;gap:.55rem;border-top:1px solid var(--ln);margin-top:.4rem;padding-top:.9rem}.hd nav a.mq .i{width:1.15rem;height:1.15rem}}
+@media (max-width:700px){:root{--r:28px}body{font-size:1rem}.sg,.pgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:.7rem}.stats a{padding:.9rem 1rem}.stats b{font-size:2rem}.sc{padding:1.5rem;min-height:13rem}.lb{font-size:1.35rem}
 .pc{--pcr:24px}.pc-in{padding:1.2rem 1.4rem 1.5rem}
 section.s{margin-top:4rem}.dk{padding:1.8rem}.dc,.dc:first-child{padding:1.4rem 0;border-left:0;border-top:1px solid #B9FF66}.dc:first-child{border-top:0;padding-top:0}.pager{grid-template-columns:1fr}.pager a.r{text-align:left}
 .prose{font-size:1.12rem}.sher .prose{font-size:1.3rem}.btn{width:100%}.acts{flex-direction:column}.sbx{flex-direction:column}.pc{border-radius:24px}.hb{gap:.6rem}.brand{font-size:1.1rem}.ft nav{gap:.4rem 1.4rem}}
 /* Juda tor ekran (320px): ijtimoiy kartochka ichidagi tugma matni 
    keyingi qatorga tushadi, shunda sahifa yon tomonga surilmaydi. */
-@media (max-width:360px){.soc-card{flex-wrap:wrap}.soc-act{margin-left:0}.soc-body{flex:1}}
+@media (max-width:360px){.soc-card{flex-wrap:wrap}.soc-act{margin-left:0}.soc-body{flex:1}.stats b{font-size:1.75rem}.stats span{font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 
 /* ===== Qo'shimchalar: orqa fon, kursor, yuklash, silliq o'tishlar, ikonlar ===== */
