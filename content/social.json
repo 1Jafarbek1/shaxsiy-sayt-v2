@@ -31,21 +31,6 @@
       "custom": false
     },
     {
-      "id": "youtube",
-      "name": "YouTube",
-      "url": "",
-      "description": "",
-      "action": "Obuna boʻlish",
-      "icon": "youtube",
-      "bg": "#feecec",
-      "border": "#f5c2c2",
-      "text": "#3a0a0a",
-      "iconColor": "#d62828",
-      "enabled": true,
-      "order": 3,
-      "custom": false
-    },
-    {
       "id": "substack",
       "name": "Substack",
       "url": "https://open.substack.com/pub/jafarsamatov",
@@ -61,9 +46,24 @@
       "custom": false
     },
     {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "",
+      "description": "",
+      "action": "Obuna boʻlish",
+      "icon": "youtube",
+      "bg": "#feecec",
+      "border": "#f5c2c2",
+      "text": "#3a0a0a",
+      "iconColor": "#d62828",
+      "enabled": true,
+      "order": 3,
+      "custom": false
+    },
+    {
       "id": "tiktok",
       "name": "TikTok",
-      "url": "",
+      "url": "https://www.tiktok.com/@oo9.jafar",
       "description": "",
       "action": "Kuzatish",
       "icon": "tiktok",
