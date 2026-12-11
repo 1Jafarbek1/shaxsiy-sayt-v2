@@ -1,5 +1,23 @@
 [
   {
+    "id": "adxam-sharqoviy-qalbi-singanlarga-z2xc",
+    "type": "kitob",
+    "title": "Адхам Шарқовий - Қалби Синганларга",
+    "date": "2025-05-09",
+    "excerpt": "Барча китоблардан билим олиш мумкин аммо айнан бу китоб йараларга даво булади:)",
+    "category": "Kitob",
+    "tags": [
+      "davo",
+      "adxam sharqoviy"
+    ],
+    "author": "Adxam Sharqoviy",
+    "status": "O'qidim",
+    "cover": "images/mxj0yovlaxrz-photo-2026-12-11-18-31-33.jpg",
+    "body": "Хато - барча Аллохнинг бандаси қиладиган иш…\n\nХар доим инсон хато қилади ва муаммога дуч келиб зийон куради, аммо зийонни қабул қилишни хам урганиш кераклигини билишмайди. Ким зийонга куника олмаса, хар куни зийон куриб  йураверади.",
+    "featured": false,
+    "draft": false
+  },
+  {
     "id": "stanford-universiteti-professori-tina-se-s3bv",
     "type": "kitob",
     "title": "\"Stanford\" университети профессори Tina Seelig каламига мансуб бу китоб илк бор 14-апрел 2009-йилда нашр этилган.",
