@@ -1,5 +1,27 @@
 [
   {
+    "id": "mutolaa-platformasi-otkan-kunlar-hamda-i-583b",
+    "title": "Mutolaa platformasi - O'tkan kunlar hamda Ikki eshik orasi romanlari ichra test.",
+    "summary": "Mutolaa platformasida o'tkazilgan Ikki Eshik Orasi kitobi va O'tkan Kunlar kitobidan o'tkazilgan imtihon natijasi.",
+    "body": "Kitobxonlikdan bir parcha",
+    "date": "2025-09-07",
+    "category": "Sertifikat",
+    "organization": "",
+    "location": "",
+    "url": "",
+    "images": [
+      {
+        "src": "images/mxj2560r3dkk-photo-2026-12-11-19-02-39.jpg",
+        "caption": "",
+        "alt": "Mutolaa platformasi - O'tkan kunlar hamda Ikki eshik orasi romanlari ichra test."
+      }
+    ],
+    "status": "published",
+    "order": 0,
+    "createdAt": "2026-12-11T14:04:47.543Z",
+    "updatedAt": "2026-12-11T14:04:47.543Z"
+  },
+  {
     "id": "ona-tili-fanidan-milliy-sertifikat-c-dar-25b6",
     "title": "Ona tili fanidan Milliy Sertifikat - C+ daraja",
     "summary": "Ona tili fanidan o'tkazilgan Milliy Sertifikat natija C+, majburiy blok uchun1",
