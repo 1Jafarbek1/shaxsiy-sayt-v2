@@ -1,5 +1,27 @@
 [
   {
+    "id": "ona-tili-fanidan-milliy-sertifikat-c-dar-25b6",
+    "title": "Ona tili fanidan Milliy Sertifikat - C+ daraja",
+    "summary": "Ona tili fanidan o'tkazilgan Milliy Sertifikat natija C+, majburiy blok uchun1",
+    "body": "Milliy sertifikatlar ichida birinchi sertifikatim. 1 oylik natija",
+    "date": "2026-07-17",
+    "category": "Sertifikat",
+    "organization": "",
+    "location": "",
+    "url": "",
+    "images": [
+      {
+        "src": "images/mxj223xr25up-photo-2026-12-11-19-00-30.jpg",
+        "caption": "",
+        "alt": "Ona tili fanidan Milliy Sertifikat - C+ daraja"
+      }
+    ],
+    "status": "published",
+    "order": 0,
+    "createdAt": "2026-12-11T14:02:23.970Z",
+    "updatedAt": "2026-12-11T14:02:23.970Z"
+  },
+  {
     "id": "iq-test-pro-116-zfod",
     "title": "IQ Test Pro - 116",
     "summary": "O'zbekistondagi mashxur IQ darajani o'lchovchi saytdagi natija.",
