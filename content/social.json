@@ -46,6 +46,21 @@
       "custom": false
     },
     {
+      "id": "substack",
+      "name": "Substack",
+      "url": "https://open.substack.com/pub/jafarsamatov",
+      "description": "",
+      "action": "Obuna boʻlish",
+      "icon": "substack",
+      "bg": "#fff0e8",
+      "border": "#f7c7ac",
+      "text": "#3a1504",
+      "iconColor": "#c24a0e",
+      "enabled": true,
+      "order": 3,
+      "custom": false
+    },
+    {
       "id": "tiktok",
       "name": "TikTok",
       "url": "",
@@ -193,21 +208,6 @@
       "iconColor": "#ffffff",
       "enabled": true,
       "order": 13,
-      "custom": false
-    },
-    {
-      "id": "substack",
-      "name": "Substack",
-      "url": "https://open.substack.com/pub/jafarsamatov",
-      "description": "",
-      "action": "Obuna boʻlish",
-      "icon": "substack",
-      "bg": "#fff0e8",
-      "border": "#f7c7ac",
-      "text": "#3a1504",
-      "iconColor": "#c24a0e",
-      "enabled": true,
-      "order": 14,
       "custom": false
     },
     {
