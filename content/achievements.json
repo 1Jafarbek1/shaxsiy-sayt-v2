@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "iq-test-pro-116-zfod",
+    "title": "IQ Test Pro - 116",
+    "summary": "O'zbekistondagi mashxur IQ darajani o'lchovchi saytdagi natija.",
+    "body": "IQ (Intelligence Quotient) - 116.\nEQ (Emotional Quotient) - 123.\nPQ (Political Quotient or Physical Quotient) - 78.",
+    "date": "2026-09-28",
+    "category": "Sertifikat",
+    "organization": "",
+    "location": "",
+    "url": "",
+    "images": [
+      {
+        "src": "images/mxj1zd8t2waa-photo-2026-12-11-18-58-55.jpg",
+        "caption": "",
+        "alt": "IQ Test Pro - 116"
+      }
+    ],
+    "status": "published",
+    "order": 0,
+    "createdAt": "2026-12-11T14:00:17.437Z",
+    "updatedAt": "2026-12-11T14:00:17.437Z"
+  }
+]
