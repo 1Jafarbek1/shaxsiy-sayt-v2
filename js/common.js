@@ -27,9 +27,9 @@ const esc = (value) =>
 // "sec" — manzildagi nomi (/maqolalar), "label" — menyudagi nomi.
 const TYPES = {
   maqola: { sec: "maqolalar", label: "Maqolalar", one: "Maqola", hint: "Fikrlar, esselar va mulohazalar" },
-  sher: { sec: "sherlar", label: "Sheʼrlar", one: "Sheʼr", hint: "Original sheʼrlar va ijodiy yozuvlar" },
+  sher: { sec: "sherlar", label: "Şeʼrlar", one: "Şeʼr", hint: "Original şeʼrlar va ijodiy yozuvlar" },
   arxiv: { sec: "xotira", label: "Xotira", one: "Xotira", hint: "Esda qolarlik voqealar va hayotimdagi muhim lahzalar" },
-  kitob: { sec: "kitoblar", label: "Kitoblar", one: "Kitob", hint: "Oʻqigan kitoblarim va fikrlarim" },
+  kitob: { sec: "kitoblar", label: "Kitoblar", one: "Kitob", hint: "Öqigan kitoblarim va fikrlarim" },
 };
 
 // Manzil nomidan turni topish uchun teskari jadval: maqolalar -> maqola.
@@ -40,20 +40,20 @@ const SEC = Object.fromEntries(Object.entries(TYPES).map(([key, value]) => [valu
 const DEF = {
   name: "Sayt nomi",
   author: "Ism Familiya",
-  tagline: "Qisqa shior yoki tavsifni shu yerga yozing.",
-  intro: "Oʻzingiz haqingizda bir-ikki gap yozing.",
+  tagline: "Qisqa şior yoki tavsifni şu yerga yozing.",
+  intro: "Özingiz haqingizda bir-ikki gap yozing.",
   bio: "Qisqa tarjimai holingiz.",
-  about: "## Kirish\n\nOʻzingiz haqingizda yozing.",
+  about: "## Kiriş\n\nÖzingiz haqingizda yozing.",
   email: "",
   url: "",
 };
 
 // "Yutuqlar" uchun kategoriyalar. Admin panelda tanlov sifatida,
 // saytda esa filtr sifatida ishlatiladi.
-const ACH_CATS = ["Sertifikat", "Mukofot", "Diplom", "Tanlov", "Taʼlim", "Loyiha", "Ish tajribasi", "Boshqa"];
+const ACH_CATS = ["Sertifikat", "Mukofot", "Diplom", "Tanlov", "Taʼlim", "Loyiha", "Iş tajribasi", "Boşqa"];
 
 // "Ijtimoiy faollik" uchun kategoriyalar: tadbirlar, uchrashuvlar va shunga oʻxshash.
-const ACT_CATS = ["Tadbir", "Uchrashuv", "Suhbat", "Seminar", "Konferensiya", "Koʻngillilik", "Sayohat", "Boshqa"];
+const ACT_CATS = ["Tadbir", "Uçraşuv", "Suhbat", "Seminar", "Konferensiya", "Köngillilik", "Sayohat", "Boşqa"];
 
 /* ---------- 3. Sana ---------- */
 

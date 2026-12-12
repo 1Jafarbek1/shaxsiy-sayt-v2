@@ -17,15 +17,15 @@ const SocialView = {
     // Busiz 20 qator birdan ochilib, sahifa juda uzun boʻlib ketadi.
     const firstIncomplete = platforms.find((platform) => !(platform.enabled && platform.url));
     return `<h1>Ijtimoiy tarmoqlar</h1>
-      <p class="note">Bu yerdagi har bir oʻzgarish bosh sahifa, “Men haqimda” sahifasi va footerda bir xil koʻrinadi.
-      Havolasi boʻsh yoki oʻchirilgan platforma saytda chiqmaydi.</p>
+      <p class="note">Bu yerdagi har bir özgariş boş sahifa, “Men haqimda” sahifasi va footerda bir xil körinadi.
+      Havolasi böş yoki öçirilgan platforma saytda çiqmaydi.</p>
       <p class="sb" style="flex-wrap:wrap">
-        <button class="btn g" type="button" data-add-platform>Yangi platforma qoʻshish</button>
-        <button class="btn g r" type="button" data-reset>Standart holatga qaytarish</button>
+        <button class="btn g" type="button" data-add-platform>Yangi platforma qöşiş</button>
+        <button class="btn g r" type="button" data-reset>Standart holatga qaytariş</button>
       </p>
       <form class="form wide" id="social-form">
         <div class="soc-rows">${platforms.map((platform) => SocialView.row(platform, platform === firstIncomplete)).join("")}</div>
-        ${UI.actions(['<button class="btn" type="submit">Barcha oʻzgarishlarni saqlash</button>'])}
+        ${UI.actions(['<button class="btn" type="submit">Barça özgarişlarni saqlaş</button>'])}
         ${UI.msgSlot()}
       </form>`;
   },
@@ -35,7 +35,7 @@ const SocialView = {
     const iconOptions = ["link", ...SOCIAL_ICON_KEYS].map((key) => ({ value: key, label: key === "link" ? "Umumiy havola belgisi" : key }));
     const colors = [
       { key: "bg", label: "Fon rangi" },
-      { key: "border", label: "Chegara rangi" },
+      { key: "border", label: "Çegara rangi" },
       { key: "text", label: "Matn rangi" },
       { key: "iconColor", label: "Belgi rangi" },
     ];
@@ -44,20 +44,20 @@ const SocialView = {
       <summary>
         <span class="soc-sum-icon" style="color:${esc(platform.iconColor)}">${Social.icon(platform)}</span>
         <span class="soc-sum-name">${esc(platform.name)}</span>
-        <span class="badge ${platform.enabled && platform.url ? "on" : "off"}">${platform.enabled ? (platform.url ? "Saytda koʻrinadi" : "Havola yoʻq") : "Oʻchirilgan"}</span>
-        ${platform.custom ? '<span class="badge custom">Qoʻshilgan</span>' : ""}
+        <span class="badge ${platform.enabled && platform.url ? "on" : "off"}">${platform.enabled ? (platform.url ? "Saytda körinadi" : "Havola yöq") : "Öçirilgan"}</span>
+        ${platform.custom ? '<span class="badge custom">Qöşilgan</span>' : ""}
       </summary>
       <div class="soc-row-body">
         <div class="soc-toggle">${UI.checkbox({
           name: "enabled",
-          label: "Saytda koʻrsatish",
+          label: "Saytda körsatiş",
           checked: !!platform.enabled,
-          hint: platform.enabled && !platform.url ? "Havola kiritilmaguncha saytda koʻrinmaydi." : "",
+          hint: platform.enabled && !platform.url ? "Havola kiritilmagunça saytda körinmaydi." : "",
         })}</div>
         <div class="row three">
           ${UI.field({ name: "name", label: "Nomi", value: platform.name })}
-          ${UI.field({ name: "action", label: "Tugma yozuvi", value: platform.action, hint: "Masalan: Kuzatish" })}
-          ${UI.field({ name: "order", label: "Tartib raqami", value: platform.order, type: "number", hint: "Kichik raqam yuqorida turadi." })}
+          ${UI.field({ name: "action", label: "Tugma yozuvi", value: platform.action, hint: "Masalan: Kuzatiş" })}
+          ${UI.field({ name: "order", label: "Tartib raqami", value: platform.order, type: "number", hint: "Kiçik raqam yuqorida turadi." })}
         </div>
         ${UI.field({ name: "url", label: "Havola (profil yoki kanal)", value: platform.url, placeholder: "https://...", hint: "Faqat http yoki https manzil qabul qilinadi." })}
         ${UI.field({ name: "description", label: "Qisqa izoh (ixtiyoriy)", value: platform.description })}
@@ -70,7 +70,7 @@ const SocialView = {
               .map(
                 (color) => `<div class="color-field">
                   <span class="color-label">${esc(color.label)}</span>
-                  <input type="color" data-color-for="${color.key}" value="${esc(platform[color.key])}" aria-label="${esc(color.label)} — rang tanlash">
+                  <input type="color" data-color-for="${color.key}" value="${esc(platform[color.key])}" aria-label="${esc(color.label)} — rang tanlaş">
                   <input type="text" data-hex-for="${color.key}" value="${esc(platform[color.key])}" maxlength="7" spellcheck="false" aria-label="${esc(color.label)} — hex qiymati" class="hex">
                 </div>`
               )
@@ -79,14 +79,14 @@ const SocialView = {
         </fieldset>
 
         <div class="soc-preview-wrap">
-          <span class="color-label">Kartochka koʻrinishi</span>
+          <span class="color-label">Kartoçka körinişi</span>
           <div class="soc-preview" data-preview></div>
           <p class="contrast" data-contrast></p>
         </div>
 
         ${platform.custom
-          ? `<p class="sb"><button class="btn g r sm" type="button" data-delete-platform>Platformani oʻchirish</button></p>`
-          : '<p class="hint">Standart platforma. Uni oʻchirish uchun «Saytda koʻrsatish» belgisini olib tashlang.</p>'}
+          ? `<p class="sb"><button class="btn g r sm" type="button" data-delete-platform>Platformani öçiriş</button></p>`
+          : '<p class="hint">Standart platforma. Uni öçiriş uçun «Saytda körsatiş» belgisini olib taşlang.</p>'}
       </div>
     </details>`;
   },
@@ -128,9 +128,9 @@ const SocialView = {
       if (!button) return;
       const row = button.closest("details.soc-row");
       const id = row.dataset.platform;
-      if (!UI.confirm("Bu qoʻshilgan platforma butunlay oʻchirilsinmi?")) return;
+      if (!UI.confirm("Bu qöşilgan platforma butunlay öçirilsinmi?")) return;
       AdminApp.social = AdminApp.social.filter((platform) => platform.id !== id);
-      AdminApp.render("Platforma olib tashlandi. Saqlash tugmasini bosishni unutmang.", "ok");
+      AdminApp.render("Platforma olib taşlandi. Saqlaş tugmasini bosişni unutmang.", "ok");
     });
 
     // Formadan platforma qiymatlarini yigʻish.
@@ -147,17 +147,17 @@ const SocialView = {
         const urlValue = row.querySelector('[name="url"]').value.trim();
         const order = Number(row.querySelector('[name="order"]').value) || 1;
 
-        if (!name) error = error || "Platforma nomi boʻsh boʻlmasin.";
+        if (!name) error = error || "Platforma nomi böş bölmasin.";
         if (seen.has(id)) error = error || "Bir xil identifikatorli platforma bor.";
         seen.add(id);
 
         // Havolasi boʻsh platforma xato emas: u shunchaki saytda koʻrinmaydi.
         const url = safeUrl(urlValue);
-        if (urlValue && !url) error = error || `"${name}" uchun havola notoʻgʻri. https:// yoki http:// bilan boshlanishi kerak.`;
+        if (urlValue && !url) error = error || `"${name}" uçun havola notöğri. https:// yoki http:// bilan boşlanişi kerak.`;
 
         const color = (key) => {
           const value = normalizeHex(row.querySelector(`[data-hex-for="${key}"]`).value);
-          if (!value) error = error || `"${name}" uchun ${key} rangi notoʻgʻri (#rrggbb kerak).`;
+          if (!value) error = error || `"${name}" uçun ${key} rangi notöğri (#rrggbb kerak).`;
           return value;
         };
 
@@ -193,7 +193,7 @@ const SocialView = {
         AdminApp.social = normalizeSocialConfig({ platforms });
         UI.message("Saqlandi. Netlify saytni 1-2 daqiqada yangilaydi.", "ok");
       } catch (saveError) {
-        UI.message("Saqlab boʻlmadi: " + Store.friendlyError(saveError), "warn");
+        UI.message("Saqlab bölmadi: " + Store.friendlyError(saveError), "warn");
       } finally {
         UI.setBusy(form, false);
       }
@@ -207,12 +207,12 @@ const SocialView = {
         if (name === null) return;
         const clean = String(name).trim();
         if (!clean) {
-          UI.message("Nom boʻsh boʻlmasin.", "warn");
+          UI.message("Nom böş bölmasin.", "warn");
           return;
         }
         const id = UI.slugify(clean) + "-custom";
         if (AdminApp.social.some((platform) => platform.id === id)) {
-          UI.message("Bunday nomli platforma allaqachon bor.", "warn");
+          UI.message("Bunday nomli platforma allaqaçon bor.", "warn");
           return;
         }
         const maxOrder = Math.max(0, ...AdminApp.social.map((platform) => Number(platform.order) || 0));
@@ -224,7 +224,7 @@ const SocialView = {
               name: clean,
               url: "",
               description: "",
-              action: "Kuzatish",
+              action: "Kuzatiş",
               icon: "link",
               bg: SOCIAL_DEFAULTS[0].bg,
               border: SOCIAL_DEFAULTS[0].border,
@@ -236,7 +236,7 @@ const SocialView = {
             },
           ],
         });
-        AdminApp.render("Platforma qoʻshildi. Havolani kiriting va saqlang.", "ok");
+        AdminApp.render("Platforma qöşildi. Havolani kiriting va saqlang.", "ok");
       };
     }
 
@@ -244,14 +244,14 @@ const SocialView = {
     const resetButton = document.querySelector("[data-reset]");
     if (resetButton) {
       resetButton.onclick = () => {
-        if (!UI.confirm("Barcha platformalar standart rang va sozlamalarga qaytarilsinmi? Qoʻshilgan platformalar oʻchadi. Bu amalni faqat saqlashdan oldin bekor qilish mumkin.")) return;
+        if (!UI.confirm("Barça platformalar standart rang va sozlamalarga qaytarilsinmi? Qöşilgan platformalar öçadi. Bu amalni faqat saqlaşdan oldin bekor qiliş mumkin.")) return;
         // Mavjud havolalarni saqlab qolamiz: ularni qayta yozish foydalanuvchiga ogʻir.
         const previous = new Map(AdminApp.social.map((platform) => [platform.id, platform]));
         AdminApp.social = Social.defaults().map((platform) => {
           const saved = previous.get(platform.id);
           return saved ? { ...platform, url: saved.url, enabled: saved.enabled } : platform;
         });
-        AdminApp.render("Standart holat tiklandi. Saqlash tugmasini bosing.", "ok");
+        AdminApp.render("Standart holat tiklandi. Saqlaş tugmasini bosing.", "ok");
       };
     }
   },
@@ -285,20 +285,20 @@ const SocialView = {
     // Havola boʻsh boʻlsa ham kartochka koʻrinishi koʻrsatiladi (faqat namuna uchun).
     const hasUrl = Boolean(platform.url);
     const preview = Social.card(hasUrl ? platform : { ...platform, url: "https://example.com" });
-    box.innerHTML = preview + (hasUrl ? "" : '<p class="hint">Havola kiritilmagan — bu faqat namuna. Saytda bu karta koʻrinmaydi.</p>');
+    box.innerHTML = preview + (hasUrl ? "" : '<p class="hint">Havola kiritilmagan — bu faqat namuna. Saytda bu karta körinmaydi.</p>');
 
     // Oʻqish qiyin boʻladigan ranglar haqida ogohlantiramiz.
     const warning = $("[data-contrast]", row);
     if (warning) {
       const ratio = contrastRatio(color("text"), color("bg"));
       if (ratio < 3) {
-        warning.textContent = `⚠ Kontrast juda past (${ratio.toFixed(1)}:1). Matn deyarli oʻqilmaydi — matn yoki fon rangini oʻzgartiring.`;
+        warning.textContent = `⚠ Kontrast juda past (${ratio.toFixed(1)}:1). Matn deyarli öqilmaydi — matn yoki fon rangini özgartiring.`;
         warning.className = "contrast warn";
       } else if (ratio < 4.5) {
-        warning.textContent = `⚠ Kontrast yetarli emas (${ratio.toFixed(1)}:1). Yaxshi natija uchun 4.5:1 dan yuqori boʻlsin.`;
+        warning.textContent = `⚠ Kontrast yetarli emas (${ratio.toFixed(1)}:1). Yaxşi natija uçun 4.5:1 dan yuqori bölsin.`;
         warning.className = "contrast soft";
       } else {
-        warning.textContent = `Kontrast yaxshi (${ratio.toFixed(1)}:1).`;
+        warning.textContent = `Kontrast yaxşi (${ratio.toFixed(1)}:1).`;
         warning.className = "contrast ok";
       }
     }

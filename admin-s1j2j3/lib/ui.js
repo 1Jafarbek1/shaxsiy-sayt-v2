@@ -104,7 +104,7 @@ const UI = {
   // Yozuv holatini oʻzbekcha nom bilan qaytaradi.
   statusLabel(status) {
     if (status === "published") return "Eʼlon qilingan";
-    if (status === "hidden") return "Yashirilgan";
+    if (status === "hidden") return "Yaşirilgan";
     return "Qoralama";
   },
 

@@ -8,13 +8,13 @@ const SettingsView = {
     return `<h1>Sayt sozlamalari</h1>
       <form class="form" id="settings-form">
         <div class="row">
-          ${UI.field({ name: "name", label: "Sayt nomi (tepada koʻrinadi)", value: site.name })}
+          ${UI.field({ name: "name", label: "Sayt nomi (tepada körinadi)", value: site.name })}
           ${UI.field({ name: "author", label: "Ism yoki taxallus", value: site.author })}
         </div>
-        ${UI.field({ name: "tagline", label: "Qisqa shior", value: site.tagline })}
-        ${UI.field({ name: "url", label: "Sayt manzili (SEO uchun)", value: site.url, placeholder: "https://jafaribnjurabek.netlify.app", hint: "Canonical va sitemap manzillari shu yerdan olinadi." })}
-        ${UI.textarea({ name: "intro", label: "Bosh sahifadagi tanishtiruv", value: site.intro, rows: 4 })}
-        ${UI.textarea({ name: "bio", label: "Qisqa tarjimai hol (footerda ham chiqadi)", value: site.bio, rows: 5 })}
+        ${UI.field({ name: "tagline", label: "Qisqa şior", value: site.tagline })}
+        ${UI.field({ name: "url", label: "Sayt manzili (SEO uçun)", value: site.url, placeholder: "https://jafaribnjurabek.netlify.app", hint: "Canonical va sitemap manzillari şu yerdan olinadi." })}
+        ${UI.textarea({ name: "intro", label: "Boş sahifadagi taniştiruv", value: site.intro, rows: 4 })}
+        ${UI.textarea({ name: "bio", label: "Qisqa tarjimai hol (footerda ham çiqadi)", value: site.bio, rows: 5 })}
         ${UI.textarea({ name: "about", label: "“Men haqimda” sahifasi", value: site.about, rows: 16, hint: "## sarlavha, oddiy matn, - roʻyxat, **qalin** ishlatiladi." })}
         ${UI.field({ name: "email", label: "Email (ixtiyoriy)", value: site.email, type: "email" })}
         <fieldset>
@@ -24,13 +24,13 @@ const SettingsView = {
             label: "Matn qaysi tilda yozilgan?",
             value: Alifbo.guess(`${site.tagline || ""} ${site.about || ""}`),
             items: Alifbo.options(),
-            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga oʻgiriladi.",
+            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga ögiriladi.",
           })}
-          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantirish</button></p>
-          <p class="hint">Tugma matnni yangi harflarga oʻtkazadi. Saqlash siz bosgandan keyin boʻladi.</p>
+          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantiriş</button></p>
+          <p class="hint">Tugma matnni yangi harflarga ötkazadi. Saqlaş siz bosgandan keyin böladi.</p>
         </fieldset>
-        <p class="note">Ijtimoiy tarmoq havolalari va ranglari «Ijtimoiy tarmoqlar» boʻlimida boshqariladi. Telegram havolasi avtomatik shu boʻlimga koʻchirilgan.</p>
-        ${UI.actions(['<button class="btn" type="submit">Saqlash</button>', '<button class="btn g" type="button" data-back>Bekor qilish</button>'])}
+        <p class="note">Ijtimoiy tarmoq havolalari va ranglari «Ijtimoiy tarmoqlar» bölimida boşqariladi. Telegram havolasi avtomatik şu bölimga köçirilgan.</p>
+        ${UI.actions(['<button class="btn" type="submit">Saqlaş</button>', '<button class="btn g" type="button" data-back>Bekor qiliş</button>'])}
         ${UI.msgSlot()}
       </form>`;
   },
@@ -51,7 +51,7 @@ const SettingsView = {
         }
         const count = Alifbo.convertFields(form, mode, ["name", "author", "tagline", "intro", "bio", "about"]);
         UI.message(
-          count ? `Matn yangi alifboga oʻtkazildi (${count} maydon). Tekshirib, saqlang.` : "Oʻzgartirish kerak boʻlgan harf topilmadi.",
+          count ? `Matn yangi alifboga ötkazildi (${count} maydon). Tekşirib, saqlang.` : "Özgartiriş kerak bölgan harf topilmadi.",
           count ? "ok" : ""
         );
       };
@@ -65,7 +65,7 @@ const SettingsView = {
       const site = Object.fromEntries(Object.keys(DEF).map((key) => [key, String(data[key] || "")]));
 
       if (site.url && !safeUrl(site.url)) {
-        UI.message("Sayt manzili notoʻgʻri. https:// bilan boshlanishi kerak.", "warn");
+        UI.message("Sayt manzili notöğri. https:// bilan boşlanişi kerak.", "warn");
         return;
       }
 
@@ -76,7 +76,7 @@ const SettingsView = {
         AdminApp.cfg = { ...DEF, ...site };
         UI.message("Saqlandi. Netlify saytni 1-2 daqiqada yangilaydi.", "ok");
       } catch (error) {
-        UI.message("Saqlab boʻlmadi: " + Store.friendlyError(error), "warn");
+        UI.message("Saqlab bölmadi: " + Store.friendlyError(error), "warn");
       } finally {
         UI.setBusy(form, false);
       }

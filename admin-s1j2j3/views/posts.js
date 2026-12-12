@@ -16,15 +16,15 @@ const PostsView = {
                 <span class="d">${esc([TYPES[post.type] && TYPES[post.type].one, post.category, fmt(post.date), post.draft ? "qoralama" : "eʼlon qilingan"].filter(Boolean).join(", "))}</span>
               </span>
               <span class="row-actions">
-                ${post.draft ? "" : `<a class="btn g sm" href="../${TYPES[post.type] ? TYPES[post.type].sec : "maqolalar"}/${encodeURIComponent(post.id)}" target="_blank" rel="noopener">Koʻrish</a>`}
-                <button class="btn g sm" type="button" data-edit="${esc(post.id)}">Tahrirlash</button>
+                ${post.draft ? "" : `<a class="btn g sm" href="../${TYPES[post.type] ? TYPES[post.type].sec : "maqolalar"}/${encodeURIComponent(post.id)}" target="_blank" rel="noopener">Köriş</a>`}
+                <button class="btn g sm" type="button" data-edit="${esc(post.id)}">Tahrirlaş</button>
               </span>
             </div>`
           )
           .join("")
-      : '<div class="note">Hozircha yozuv yoʻq. “Yangi yozuv” tugmasi bilan boshlang.</div>';
+      : '<div class="note">Hozirça yozuv yöq. “Yangi yozuv” tugmasi bilan boşlang.</div>';
 
-    return `<h1>Maqolalar va boshqa yozuvlar</h1>
+    return `<h1>Maqolalar va boşqa yozuvlar</h1>
       <p class="sb" style="flex-wrap:wrap"><button class="btn" type="button" data-new>Yangi yozuv</button></p>
       ${UI.msgSlot()}
       <h2>Yozuvlar (${posts.length})</h2>
@@ -48,7 +48,7 @@ const PostsView = {
     // Matn qaysi alifboda ekanini taxmin qilamiz (yozuvda saqlangan boʻlsa, shuni olamiz).
     const script = value.script || Alifbo.guess(`${value.title || ""} ${value.body || ""}`);
 
-    return `<h1>${post ? "Yozuvni tahrirlash" : "Yangi yozuv"}</h1>
+    return `<h1>${post ? "Yozuvni tahrirlaş" : "Yangi yozuv"}</h1>
       <!-- novalidate: xato xabarlari oʻzbekcha boʻlishi uchun oʻz tekshiruvimiz ishlaydi. -->
       <form class="form" id="post-form" novalidate>
         <div class="row">
@@ -56,14 +56,14 @@ const PostsView = {
           ${UI.field({ name: "date", label: "Sana", value: (value.date || "").slice(0, 10), type: "date" })}
         </div>
         ${UI.field({ name: "title", label: "Sarlavha", value: value.title || "", required: true })}
-        ${UI.field({ name: "excerpt", label: "Qisqa tavsif (roʻyxatlarda koʻrinadi)", value: value.excerpt || "" })}
+        ${UI.field({ name: "excerpt", label: "Qisqa tavsif (röyxatlarda körinadi)", value: value.excerpt || "" })}
         <div class="row">
           ${UI.field({ name: "category", label: "Kategoriya", value: value.category || "", hint: "Masalan: Fikrlar" })}
           ${UI.field({ name: "tags", label: "Teglar (vergul bilan)", value: (value.tags || []).join(", ") })}
         </div>
         <div class="row">
-          ${UI.field({ name: "author", label: "Muallif (kitob uchun)", value: value.author || "" })}
-          ${UI.field({ name: "status", label: "Holati (kitob uchun)", value: value.status || "", hint: "Masalan: Oʻqidim" })}
+          ${UI.field({ name: "author", label: "Muallif (kitob uçun)", value: value.author || "" })}
+          ${UI.field({ name: "status", label: "Holati (kitob uçun)", value: value.status || "", hint: "Masalan: Öqidim" })}
         </div>
 
         <fieldset>
@@ -73,17 +73,17 @@ const PostsView = {
             label: "Matn qaysi tilda yozilgan?",
             value: script,
             items: Alifbo.options(),
-            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga oʻgiriladi.",
+            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga ögiriladi.",
           })}
-          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantirish</button></p>
-          <p class="hint">Tugma matnni yangi harflarga oʻtkazadi. Saqlash siz bosgandan keyin boʻladi, shuning uchun natijani oʻqib chiqing.</p>
+          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantiriş</button></p>
+          <p class="hint">Tugma matnni yangi harflarga ötkazadi. Saqlaş siz bosgandan keyin böladi, şuning uçun natijani öqib çiqing.</p>
         </fieldset>
 
         <fieldset>
           <legend>Muqova rasmi</legend>
-          ${UI.field({ name: "cover", label: "Rasm manzili", value: value.cover || "", placeholder: "Yuklasangiz oʻzi toʻladi" })}
+          ${UI.field({ name: "cover", label: "Rasm manzili", value: value.cover || "", placeholder: "Yuklasangiz özi töladi" })}
           <img class="thumb" id="cover-preview" alt="" ${value.cover ? `src="${esc(Store.imageUrl(value.cover))}"` : "hidden"}>
-          <p class="sb"><label class="btn g" style="cursor:pointer">Rasm yuklash<input type="file" accept="image/jpeg,image/png,image/webp" data-upload="cover" hidden></label></p>
+          <p class="sb"><label class="btn g" style="cursor:pointer">Rasm yuklaş<input type="file" accept="image/jpeg,image/png,image/webp" data-upload="cover" hidden></label></p>
         </fieldset>
 
         ${UI.textarea({
@@ -91,21 +91,21 @@ const PostsView = {
           label: "Matn",
           value: value.body || "",
           rows: 16,
-          hint: "## sarlavha, **qalin**, *qiya*, [havola](https://...), - roʻyxat. Sheʼrda har satr yangi qatordan yoziladi.",
+          hint: "## sarlavha, **qalin**, *qiya*, [havola](https://...), - röyxat. Şeʼrda har satr yangi qatordan yoziladi.",
         })}
         <p class="sb" style="flex-wrap:wrap">
-          <label class="btn g" style="cursor:pointer">Matnga rasm qoʻshish<input type="file" accept="image/jpeg,image/png,image/webp" data-upload="body" hidden></label>
-          <button class="btn g" type="button" data-preview>Koʻrinishni tekshirish</button>
+          <label class="btn g" style="cursor:pointer">Matnga rasm qöşiş<input type="file" accept="image/jpeg,image/png,image/webp" data-upload="body" hidden></label>
+          <button class="btn g" type="button" data-preview>Körinişni tekşiriş</button>
         </p>
         <div class="pv prose" id="preview" hidden></div>
 
-        ${UI.checkbox({ name: "featured", label: "Bosh sahifada “tanlangan” sifatida koʻrsatish", checked: !!value.featured })}
-        ${UI.checkbox({ name: "draft", label: "Qoralama (saytda koʻrinmaydi)", checked: !!value.draft })}
+        ${UI.checkbox({ name: "featured", label: "Boş sahifada “tanlangan” sifatida körsatiş", checked: !!value.featured })}
+        ${UI.checkbox({ name: "draft", label: "Qoralama (saytda körinmaydi)", checked: !!value.draft })}
 
         ${UI.actions([
-          '<button class="btn" type="submit">Saqlash</button>',
-          '<button class="btn g" type="button" data-back>Bekor qilish</button>',
-          post ? '<button class="btn g r" type="button" data-delete>Oʻchirish</button>' : "",
+          '<button class="btn" type="submit">Saqlaş</button>',
+          '<button class="btn g" type="button" data-back>Bekor qiliş</button>',
+          post ? '<button class="btn g r" type="button" data-delete>Öçiriş</button>' : "",
         ])}
         ${UI.msgSlot()}
       </form>`;
@@ -145,9 +145,9 @@ const PostsView = {
             const position = body.selectionStart ?? body.value.length;
             body.value = `${body.value.slice(0, position)}\n\n![](${path})\n\n${body.value.slice(position)}`;
           }
-          UI.message("Rasm yuklandi. Saqlashni unutmang.", "ok");
+          UI.message("Rasm yuklandi. Saqlaşni unutmang.", "ok");
         } catch (error) {
-          UI.message("Rasmni yuklab boʻlmadi: " + Store.friendlyError(error), "warn");
+          UI.message("Rasmni yuklab bölmadi: " + Store.friendlyError(error), "warn");
         }
         input.value = "";
       };
@@ -171,7 +171,7 @@ const PostsView = {
         }
         const count = Alifbo.convertFields(form, mode, ["title", "excerpt", "category", "tags", "author", "status", "body"]);
         UI.message(
-          count ? `Matn yangi alifboga oʻtkazildi (${count} maydon). Tekshirib, saqlang.` : "Oʻzgartirish kerak boʻlgan harf topilmadi.",
+          count ? `Matn yangi alifboga ötkazildi (${count} maydon). Tekşirib, saqlang.` : "Özgartiriş kerak bölgan harf topilmadi.",
           count ? "ok" : ""
         );
       };
@@ -181,14 +181,14 @@ const PostsView = {
     const deleteButton = $("[data-delete]", form);
     if (deleteButton) {
       deleteButton.onclick = async () => {
-        if (!UI.confirm("Bu yozuv butunlay oʻchirilsinmi? Bu amalni ortga qaytarib boʻlmaydi.")) return;
-        UI.message("Oʻchirilmoqda…");
+        if (!UI.confirm("Bu yozuv butunlay öçirilsinmi? Bu amalni ortga qaytarib bölmaydi.")) return;
+        UI.message("Öçirilmoqda…");
         try {
           AdminApp.posts = AdminApp.posts.filter((post) => post.id !== AdminApp.state.editingId);
-          await Store.write("content/posts.json", AdminApp.posts, "Yozuv oʻchirildi");
-          AdminApp.go("posts", {}, "Yozuv oʻchirildi.");
+          await Store.write("content/posts.json", AdminApp.posts, "Yozuv öçirildi");
+          AdminApp.go("posts", {}, "Yozuv öçirildi.");
         } catch (error) {
-          UI.message("Oʻchirib boʻlmadi: " + Store.friendlyError(error), "warn");
+          UI.message("Öçirib bölmadi: " + Store.friendlyError(error), "warn");
           await AdminApp.loadData().catch(() => {});
         }
       };
@@ -232,7 +232,7 @@ const PostsView = {
         await Store.write("content/posts.json", AdminApp.posts, "Yozuv: " + post.title);
         AdminApp.go("posts", {}, "Saqlandi. Netlify saytni 1-2 daqiqada yangilaydi.");
       } catch (error) {
-        UI.message("Saqlab boʻlmadi: " + Store.friendlyError(error), "warn");
+        UI.message("Saqlab bölmadi: " + Store.friendlyError(error), "warn");
         await AdminApp.loadData().catch(() => {});
       } finally {
         UI.setBusy(form, false);

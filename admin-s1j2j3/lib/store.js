@@ -45,17 +45,17 @@ const Store = (() => {
 
   // Xatoni tushunarli oʻzbekcha matnga aylantiradi.
   function friendlyError(error) {
-    if (error && error.offline) return "Serverga ulanib boʻlmadi. Internetni tekshiring.";
+    if (error && error.offline) return "Serverga ulanib bölmadi. Internetni tekşiring.";
     const status = error && error.status;
     // Server oʻz xabarini yuborgan boʻlsa, shuni koʻrsatamiz (masalan "Parol notoʻgʻri").
     if (status === 401 && error.fromServer) return error.message;
     if (status === 401) return "Sessiya yoki parol eskirgan. Iltimos, qaytadan kiring.";
-    if (status === 403) return "Ruxsat yetarli emas. GitHub tokenida “Contents: Read and write” boʻlishi kerak.";
-    if (status === 404) return "Fayl yoki repo topilmadi. Repo nomi va branch toʻgʻriligini tekshiring.";
-    if (status === 409 || status === 422) return "Maʼlumot boshqa joyda oʻzgargan. Sahifani yangilab, qaytadan urinib koʻring.";
+    if (status === 403) return "Ruxsat yetarli emas. GitHub tokenida “Contents: Read and write” bölişi kerak.";
+    if (status === 404) return "Fayl yoki repo topilmadi. Repo nomi va branch töğriligini tekşiring.";
+    if (status === 409 || status === 422) return "Maʼlumot boşqa joyda özgargan. Sahifani yangilab, qaytadan urinib köring.";
     if (status === 413) return "Fayl hajmi juda katta.";
     if (status === 415) return "Fayl turi qabul qilinmadi. JPEG, PNG yoki WEBP yuklang.";
-    if (status === 503) return "Server hali sozlanmagan. Netlify'dagi environment variables boʻlimini toʻldiring.";
+    if (status === 503) return "Server hali sozlanmagan. Netlify'dagi environment variables bölimini töldiring.";
     return (error && error.message) || "Nomaʼlum xato yuz berdi.";
   }
 
@@ -89,7 +89,7 @@ const Store = (() => {
         body: JSON.stringify({ action, ...payload }),
       });
     } catch (error) {
-      const offline = new Error("Serverga ulanib boʻlmadi.");
+      const offline = new Error("Serverga ulanib bölmadi.");
       offline.offline = true;
       throw offline;
     }
@@ -115,7 +115,7 @@ const Store = (() => {
         },
       });
     } catch (error) {
-      const offline = new Error("GitHub'ga ulanib boʻlmadi.");
+      const offline = new Error("GitHub'ga ulanib bölmadi.");
       offline.offline = true;
       throw offline;
     }
@@ -256,7 +256,7 @@ const Store = (() => {
       const result = await githubRequest(path, {
         method: "PUT",
         body: JSON.stringify({
-          message: message || "Admin panel: yangilanish",
+          message: message || "Admin panel: yangilaniş",
           content: encodeBase64(JSON.stringify(data, null, 2) + "\n"),
           sha,
           branch: state.branch,
@@ -298,7 +298,7 @@ const Store = (() => {
         const base64 = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result).split(",")[1]);
-          reader.onerror = () => reject(new Error("Rasmni oʻqib boʻlmadi."));
+          reader.onerror = () => reject(new Error("Rasmni öqib bölmadi."));
           reader.readAsDataURL(blob);
         });
         const result = await serverRequest("upload", { filename: file.name, mime, base64 });
@@ -318,7 +318,7 @@ const Store = (() => {
       const content = await new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result).split(",")[1]);
-        reader.onerror = () => reject(new Error("Rasmni oʻqib boʻlmadi."));
+        reader.onerror = () => reject(new Error("Rasmni öqib bölmadi."));
         reader.readAsDataURL(blob);
       });
       await githubRequest(path, {

@@ -25,17 +25,17 @@ const AchievementsView = {
                 ${item.order ? `<span class="d">Tartib: ${esc(item.order)}</span>` : ""}
               </span>
               <span class="row-actions">
-                ${item.status === "published" ? `<a class="btn g sm" href="../yutuqlar/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Koʻrish</a>` : ""}
-                <button class="btn g sm" type="button" data-edit="${esc(item.id)}">Tahrirlash</button>
-                <button class="btn g r sm" type="button" data-delete="${esc(item.id)}">Oʻchirish</button>
+                ${item.status === "published" ? `<a class="btn g sm" href="../yutuqlar/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Köriş</a>` : ""}
+                <button class="btn g sm" type="button" data-edit="${esc(item.id)}">Tahrirlaş</button>
+                <button class="btn g r sm" type="button" data-delete="${esc(item.id)}">Öçiriş</button>
               </span>
             </div>`
           )
           .join("")
-      : '<div class="note">Hozircha yutuq qoʻshilmagan. “Yangi yutuq” tugmasi bilan boshlang.</div>';
+      : '<div class="note">Hozirça yutuq qöşilmagan. “Yangi yutuq” tugmasi bilan boşlang.</div>';
 
     return `<h1>Yutuqlar</h1>
-      <p class="muted">Bu yozuvlar saytning <a href="../yutuqlar" target="_blank" rel="noopener">/yutuqlar</a> sahifasida koʻrinadi.</p>
+      <p class="muted">Bu yozuvlar saytning <a href="../yutuqlar" target="_blank" rel="noopener">/yutuqlar</a> sahifasida körinadi.</p>
       <p class="sb" style="flex-wrap:wrap"><button class="btn" type="button" data-new>Yangi yutuq</button></p>
       ${UI.msgSlot()}
       <h2>Yozuvlar (${items.length})</h2>
@@ -67,12 +67,12 @@ const AchievementsView = {
     // Matn qaysi alifboda ekanini taxmin qilamiz (yozuvda saqlangan boʻlsa, shuni olamiz).
     const script = value.script || Alifbo.guess(`${value.title || ""} ${value.summary || ""} ${value.body || ""}`);
 
-    return `<h1>${existing ? "Yutuqni tahrirlash" : "Yangi yutuq"}</h1>
+    return `<h1>${existing ? "Yutuqni tahrirlaş" : "Yangi yutuq"}</h1>
       <!-- novalidate: brauzerning inglizcha xabarlari oʻrniga oʻzimizning oʻzbekcha xabarlar chiqadi. -->
       <form class="form" id="ach-form" novalidate>
         <fieldset>
           <legend>Asosiy maʼlumot</legend>
-          ${UI.field({ name: "title", label: "Sarlavha", value: value.title, required: true, hint: "Masalan: “Yosh isteʼdodlar” tanlovi gʻolibi" })}
+          ${UI.field({ name: "title", label: "Sarlavha", value: value.title, required: true, hint: "Masalan: “Yoş isteʼdodlar” tanlovi ğolibi" })}
           <div class="row">
             ${UI.field({ name: "date", label: "Sana", value: (value.date || "").slice(0, 10), type: "date" })}
             ${UI.field({ name: "category", label: "Kategoriya", value: value.category, hint: categoryHint })}
@@ -83,9 +83,9 @@ const AchievementsView = {
               label: "Holati",
               value: value.status,
               items: [
-                { value: "draft", label: "Qoralama — saytda koʻrinmaydi" },
-                { value: "published", label: "Eʼlon qilingan — saytda koʻrinadi" },
-                { value: "hidden", label: "Yashirilgan — saytda koʻrinmaydi" },
+                { value: "draft", label: "Qoralama — saytda körinmaydi" },
+                { value: "published", label: "Eʼlon qilingan — saytda körinadi" },
+                { value: "hidden", label: "Yaşirilgan — saytda körinmaydi" },
               ],
             })}
             ${UI.field({ name: "order", label: "Tartib raqami", value: value.order || 0, type: "number", hint: "0 boʻlsa, sana boʻyicha joylashadi." })}
@@ -94,17 +94,17 @@ const AchievementsView = {
 
         <fieldset>
           <legend>Tavsif</legend>
-          ${UI.textarea({ name: "summary", label: "Qisqa tavsif", value: value.summary, rows: 3, hint: "Kartochkada koʻrinadi." })}
-          ${UI.textarea({ name: "body", label: "Toʻliq tavsif (ixtiyoriy)", value: value.body, rows: 10, hint: "## sarlavha, **qalin**, - roʻyxat ishlaydi." })}
+          ${UI.textarea({ name: "summary", label: "Qisqa tavsif", value: value.summary, rows: 3, hint: "Kartoçkada körinadi." })}
+          ${UI.textarea({ name: "body", label: "Töliq tavsif (ixtiyoriy)", value: value.body, rows: 10, hint: "## sarlavha, **qalin**, - roʻyxat ishlaydi." })}
         </fieldset>
 
         <fieldset>
-          <legend>Tashkilot va havola</legend>
+          <legend>Taşkilot va havola</legend>
           <div class="row">
-            ${UI.field({ name: "organization", label: "Tashkilot (ixtiyoriy)", value: value.organization })}
+            ${UI.field({ name: "organization", label: "Taşkilot (ixtiyoriy)", value: value.organization })}
             ${UI.field({ name: "location", label: "Joy (ixtiyoriy)", value: value.location })}
           </div>
-          ${UI.field({ name: "url", label: "Tashqi havola (ixtiyoriy)", value: value.url, placeholder: "https://...", hint: "Loyiha, tashkilot yoki manba sahifasi." })}
+          ${UI.field({ name: "url", label: "Taşqi havola (ixtiyoriy)", value: value.url, placeholder: "https://...", hint: "Loyiha, taşkilot yoki manba sahifasi." })}
         </fieldset>
 
         <fieldset>
@@ -114,25 +114,25 @@ const AchievementsView = {
             label: "Matn qaysi tilda yozilgan?",
             value: script,
             items: Alifbo.options(),
-            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga oʻgiriladi.",
+            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga ögiriladi.",
           })}
-          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantirish</button></p>
-          <p class="hint">Tugma matnni yangi harflarga oʻtkazadi. Saqlash siz bosgandan keyin boʻladi.</p>
+          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantiriş</button></p>
+          <p class="hint">Tugma matnni yangi harflarga ötkazadi. Saqlaş siz bosgandan keyin böladi.</p>
         </fieldset>
 
         <fieldset>
           <legend>Rasmlar</legend>
-          <p class="hint">Birinchi rasm muqova sifatida ishlatiladi. Rasm hajmi avtomatik kichraytiriladi.</p>
+          <p class="hint">Birinçi rasm muqova sifatida işlatiladi. Rasm hajmi avtomatik kiçraytiriladi.</p>
           <p class="sb" style="flex-wrap:wrap">
-            <label class="btn g" style="cursor:pointer">Rasm yuklash<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload-images hidden></label>
+            <label class="btn g" style="cursor:pointer">Rasm yuklaş<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload-images hidden></label>
           </p>
           <div id="ach-images">${AchievementsView.imagesBlock()}</div>
         </fieldset>
 
         ${UI.actions([
-          '<button class="btn" type="submit">Saqlash</button>',
-          '<button class="btn g" type="button" data-back>Bekor qilish</button>',
-          existing && existing.status === "published" ? `<a class="btn g" href="../yutuqlar/${encodeURIComponent(existing.id)}" target="_blank" rel="noopener">Saytda koʻrish</a>` : "",
+          '<button class="btn" type="submit">Saqlaş</button>',
+          '<button class="btn g" type="button" data-back>Bekor qiliş</button>',
+          existing && existing.status === "published" ? `<a class="btn g" href="../yutuqlar/${encodeURIComponent(existing.id)}" target="_blank" rel="noopener">Saytda köriş</a>` : "",
         ])}
         ${UI.msgSlot()}
       </form>`;
@@ -141,7 +141,7 @@ const AchievementsView = {
   // Rasmlar roʻyxati (preview, izoh, alt matn, tartib, oʻchirish).
   imagesBlock() {
     if (!AchievementsView.images.length) {
-      return '<div class="note">Hozircha rasm yoʻq. “Rasm yuklash” tugmasi bilan qoʻshing.</div>';
+      return '<div class="note">Hozirça rasm yöq. “Rasm yuklaş” tugmasi bilan qöşing.</div>';
     }
     return AchievementsView.images
       .map(
@@ -150,11 +150,11 @@ const AchievementsView = {
           <div class="img-fields">
             <span class="d">${esc(image.src)}${index === 0 ? " · muqova" : ""}</span>
             ${UI.field({ name: `caption-${index}`, label: "Rasm izohi (ixtiyoriy)", value: image.caption || "" })}
-            ${UI.field({ name: `alt-${index}`, label: "Alt matn (koʻzi ojizlar uchun)", value: image.alt || "", hint: "Rasmda nima koʻrinishini qisqa yozing." })}
+            ${UI.field({ name: `alt-${index}`, label: "Alt matn (közi ojizlar uçun)", value: image.alt || "", hint: "Rasmda nima körinişini qisqa yozing." })}
             <span class="row-actions">
               <button class="btn g sm" type="button" data-move="up" data-index="${index}" ${index === 0 ? "disabled" : ""}>↑ Yuqoriga</button>
               <button class="btn g sm" type="button" data-move="down" data-index="${index}" ${index === AchievementsView.images.length - 1 ? "disabled" : ""}>↓ Pastga</button>
-              <button class="btn g r sm" type="button" data-remove="${index}">Oʻchirish</button>
+              <button class="btn g r sm" type="button" data-remove="${index}">Öçiriş</button>
             </span>
           </div>
         </div>`
@@ -192,14 +192,14 @@ const AchievementsView = {
     });
     $$("[data-delete]").forEach((button) => {
       button.onclick = async () => {
-        if (!UI.confirm("Bu yutuq butunlay oʻchirilsinmi?")) return;
-        UI.message("Oʻchirilmoqda…");
+        if (!UI.confirm("Bu yutuq butunlay öçirilsinmi?")) return;
+        UI.message("Öçirilmoqda…");
         try {
           AdminApp.achievements = AdminApp.achievements.filter((item) => item.id !== button.dataset.delete);
-          await Store.write("content/achievements.json", AdminApp.achievements, "Yutuq oʻchirildi");
-          AdminApp.go("achievements", {}, "Yutuq oʻchirildi.", "ok");
+          await Store.write("content/achievements.json", AdminApp.achievements, "Yutuq öçirildi");
+          AdminApp.go("achievements", {}, "Yutuq öçirildi.", "ok");
         } catch (error) {
-          UI.message("Oʻchirib boʻlmadi: " + Store.friendlyError(error), "warn");
+          UI.message("Öçirib bölmadi: " + Store.friendlyError(error), "warn");
         }
       };
     });
@@ -221,7 +221,7 @@ const AchievementsView = {
 
       for (const file of files) {
         if (file.size > 8 * 1024 * 1024) {
-          UI.message(`"${file.name}" juda katta (8 MB dan oshmasin).`, "warn");
+          UI.message(`"${file.name}" juda katta (8 MB dan oşmasin).`, "warn");
           continue;
         }
         UI.message(`"${file.name}" yuklanmoqda…`);
@@ -230,12 +230,12 @@ const AchievementsView = {
           AchievementsView.images.push({ src: path, caption: "", alt: "" });
           AchievementsView.refreshImages();
         } catch (error) {
-          UI.message("Rasmni yuklab boʻlmadi: " + Store.friendlyError(error), "warn");
+          UI.message("Rasmni yuklab bölmadi: " + Store.friendlyError(error), "warn");
         }
       }
       UI.setBusy(form, false);
       uploadInput.value = "";
-      UI.message("Rasmlar yuklandi. Saqlashni unutmang.", "ok");
+      UI.message("Rasmlar yuklandi. Saqlaşni unutmang.", "ok");
     };
 
     // Alifbo: tanlangan tilga qarab matnni yangi harflarga oʻtkazadi.
@@ -249,7 +249,7 @@ const AchievementsView = {
         }
         const count = Alifbo.convertFields(form, mode, ["title", "summary", "category", "organization", "location", "body"]);
         UI.message(
-          count ? `Matn yangi alifboga oʻtkazildi (${count} maydon). Tekshirib, saqlang.` : "Oʻzgartirish kerak boʻlgan harf topilmadi.",
+          count ? `Matn yangi alifboga ötkazildi (${count} maydon). Tekşirib, saqlang.` : "Özgartiriş kerak bölgan harf topilmadi.",
           count ? "ok" : ""
         );
       };
@@ -269,11 +269,11 @@ const AchievementsView = {
         return;
       }
       if (urlValue && !safeUrl(urlValue)) {
-        UI.message("Tashqi havola notoʻgʻri. https:// bilan boshlanishi kerak.", "warn");
+        UI.message("Taşqi havola notöğri. https:// bilan boşlanişi kerak.", "warn");
         return;
       }
       if (AchievementsView.images.some((image) => !/^images\/[A-Za-z0-9._-]+$/.test(image.src))) {
-        UI.message("Rasmlardan birining manzili notoʻgʻri. Rasmni qaytadan yuklang.", "warn");
+        UI.message("Rasmlardan birining manzili notöğri. Rasmni qaytadan yuklang.", "warn");
         return;
       }
 
@@ -311,10 +311,10 @@ const AchievementsView = {
         else AdminApp.achievements[index] = achievement;
         await Store.write("content/achievements.json", AdminApp.achievements, "Yutuq: " + achievement.title);
         AdminApp.go("achievements", {}, achievement.status === "published"
-          ? "Saqlandi. Yutuq saytda koʻrinadi (Netlify 1-2 daqiqada yangilaydi)."
-          : "Saqlandi. Holati qoralama/yashirilgan boʻlgani uchun saytda koʻrinmaydi.", "ok");
+          ? "Saqlandi. Yutuq saytda körinadi (Netlify 1-2 daqiqada yangilaydi)."
+          : "Saqlandi. Holati qoralama/yaşirilgan bölgani uçun saytda körinmaydi.", "ok");
       } catch (error) {
-        UI.message("Saqlab boʻlmadi: " + Store.friendlyError(error), "warn");
+        UI.message("Saqlab bölmadi: " + Store.friendlyError(error), "warn");
         await AdminApp.loadData().catch(() => {});
       } finally {
         UI.setBusy(form, false);
@@ -327,7 +327,7 @@ const AchievementsView = {
     $$("[data-remove]").forEach((button) => {
       button.onclick = () => {
         const index = Number(button.dataset.remove);
-        if (!UI.confirm("Bu rasm yozuvdan olib tashlansinmi? Rasm fayli images/ papkasida qoladi, shuning uchun boshqa yozuvlar buzilmaydi.")) return;
+        if (!UI.confirm("Bu rasm yozuvdan olib taşlansinmi? Rasm fayli images/ papkasida qoladi, şuning uçun boşqa yozuvlar buzilmaydi.")) return;
         AchievementsView.collectImageFields();
         AchievementsView.images.splice(index, 1);
         AchievementsView.refreshImages();

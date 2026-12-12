@@ -38,7 +38,7 @@ const IC = {
   faollik: '<svg class="ic" viewBox="0 0 80 72" aria-hidden="true"><circle cx="28" cy="22" r="10"/><circle cx="56" cy="27" r="8"/><path d="M8 60c0-12 9-20 20-20s20 8 20 20"/><path d="M50 44c10 0 18 7 18 16"/></svg>',
 };
 
-const LOADER = '<div class="ld" role="status" aria-live="polite"><svg class="spin" viewBox="-40 -40 80 80" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M0-34C4-10 10-4 34 0C10 4 4 10 0 34C-4 10-10 4-34 0C-10-4-4-10 0-34Z"/></svg><p>Yuklanmoqda…</p><p class="ld2" hidden>Internet sekin ishlayapti. Biroz kuting…</p><span class="lbar"><i></i></span></div>';
+const LOADER = '<div class="ld" role="status" aria-live="polite"><svg class="spin" viewBox="-40 -40 80 80" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M0-34C4-10 10-4 34 0C10 4 4 10 0 34C-4 10-10 4-34 0C-10-4-4-10 0-34Z"/></svg><p>Yuklanmoqda…</p><p class="ld2" hidden>Internet sekin işlayapti. Biroz kuting…</p><span class="lbar"><i></i></span></div>';
 
 // Bosh sahifadagi rasm (SVG): gap pufagi, yulduzlar va orbitalar.
 const IL = `<svg class="il" viewBox="0 0 520 440" role="img" aria-label="Gap pufagi, yulduzlar va orbitalar tasviri"><ellipse class="o" cx="260" cy="225" rx="235" ry="82" transform="rotate(-20 260 225)"/><ellipse class="o" cx="260" cy="225" rx="215" ry="70" transform="rotate(22 260 225)"/><rect class="l" x="150" y="105" width="230" height="195" rx="46"/><polygon points="196,356 216,296 268,296" fill="var(--acc)"/><path class="o" style="stroke-width:3" d="M216 298L196 356L268 298"/><text class="q" x="206" y="258">“</text>
@@ -74,7 +74,7 @@ function postCard(post) {
       <span class="pm">${esc(metaOf(post))}</span>
       <span class="pt">${esc(post.title)}</span>
       <span class="pe">${esc(snip(post))}</span>
-      <span class="go"><i>${ARR}</i>Oʻqish</span>
+      <span class="go"><i>${ARR}</i>Öqiş</span>
     </span>
   </a>`;
 }
@@ -102,7 +102,7 @@ function homePage() {
       <h1>${esc(cfg.author)}</h1>
       <p class="q">${esc(cfg.tagline)}</p>
       <p class="in">${esc(cfg.intro)}</p>
-      <p class="acts"><a class="btn" href="/maqolalar">Maqolalarni oʻqish</a><a class="btn ghost" href="/haqimda">Men haqimda</a></p>
+      <p class="acts"><a class="btn" href="/maqolalar">Maqolalarni öqiş</a><a class="btn ghost" href="/haqimda">Men haqimda</a></p>
     </div><div>${IL}</div></section>`;
 
   // Yozuvlar soni: toʻrtta yozuv boʻlimi hamda "Ijtimoiy faollik" va "Yutuqlar"
@@ -113,58 +113,58 @@ function homePage() {
 
   // Boʻlimlar qatori: toʻrtta yozuv boʻlimi, "Ijtimoiy faollik" va "Yutuqlar".
   // Hammasi bir xil oʻlchamdagi qutilar: qatorlar va ustunlar bir tekis turadi.
-  const sections = `<section class="wrap s">${sectionHead("Boʻlimlar", "Yozganlarim, faoliyatim va yutuqlarim mavzu boʻyicha shu yerda jamlangan.")}
+  const sections = `<section class="wrap s">${sectionHead("Bölimlar", "Yozganlarim, faoliyatim va yutuqlarim mavzu böyiça şu yerda jamlangan.")}
     <div class="sg">${Object.entries(TYPES)
       .map(([key, type], index) => `<a class="sc ${cardStyles[index] || ""} rv" href="/${type.sec}">
         <span class="lb">${esc(type.label)}</span><span class="sd">${esc(type.hint)}</span>
         <span class="sn">${countOf(key)} ta yozuv</span>
-        <span class="sf"><span class="go"><i>${ARR}</i>Koʻrish</span>${IC[key]}</span></a>`)
+        <span class="sf"><span class="go"><i>${ARR}</i>Köriş</span>${IC[key]}</span></a>`)
       .join("")}
       <a class="sc rv" href="/faollik">
         <span class="lb">Ijtimoiy faollik</span>
-        <span class="sd">Tadbirlar, uchrashuvlar, suhbatlar va jamoaviy tashabbuslar</span>
+        <span class="sd">Tadbirlar, uçraşuvlar, suhbatlar va jamoaviy taşabbuslar</span>
         <span class="sn">${publishedActivity().length} ta yozuv</span>
-        <span class="sf"><span class="go"><i>${ARR}</i>Koʻrish</span>${IC.faollik}</span></a>
+        <span class="sf"><span class="go"><i>${ARR}</i>Köriş</span>${IC.faollik}</span></a>
       <a class="sc dark rv" href="/yutuqlar">
         <span class="lb">Yutuqlar</span>
-        <span class="sd">Sertifikatlar, mukofotlar va erishilgan natijalar</span>
+        <span class="sd">Sertifikatlar, mukofotlar va erişilgan natijalar</span>
         <span class="sn">${publishedAchievements().length} ta yutuq</span>
-        <span class="sf"><span class="go"><i>${ARR}</i>Koʻrish</span>${IC.yutuq}</span></a>
+        <span class="sf"><span class="go"><i>${ARR}</i>Köriş</span>${IC.yutuq}</span></a>
     </div></section>`;
 
   const postsBlock = `<section class="wrap s">${sectionHead(featured.length ? "Tanlangan yozuvlar" : "Yangi yozuvlar", featured.length ? "Qalbimga yaqin yozuvlar." : "Yaqinda yozilganlar.")}
     ${top.length
       ? `<div class="dk rv"><div class="dp">${top
-          .map((post) => `<a class="dc" href="${urlFor(post)}"><span class="d">${esc(metaOf(post))}</span><b>${esc(post.title)}</b><span class="s">${esc(snip(post))}</span><span class="go"><i>${ARR}</i>Oʻqish</span></a>`)
+          .map((post) => `<a class="dc" href="${urlFor(post)}"><span class="d">${esc(metaOf(post))}</span><b>${esc(post.title)}</b><span class="s">${esc(snip(post))}</span><span class="go"><i>${ARR}</i>Öqiş</span></a>`)
           .join("")}</div></div>`
-      : note("Hozircha yozuv yoʻq.")}</section>`;
+      : note("Hozirça yozuv yöq.")}</section>`;
 
   const poemBlock = poem
-    ? `<section class="wrap s"><div class="poem rv"><div><span class="lb" style="background:#fff">Tanlangan sheʼr</span>
-        <p class="t">${esc(poem.title)}</p><a class="go" href="${urlFor(poem)}"><i>${ARR}</i>Sheʼrni oʻqish</a></div>
+    ? `<section class="wrap s"><div class="poem rv"><div><span class="lb" style="background:#fff">Tanlangan şeʼr</span>
+        <p class="t">${esc(poem.title)}</p><a class="go" href="${urlFor(poem)}"><i>${ARR}</i>Şeʼrni öqiş</a></div>
         <blockquote>${esc(String(poem.body).split("\n").slice(0, 6).join("\n"))}</blockquote></div></section>`
     : "";
 
   const aboutBlock = `<section class="wrap s"><div class="ab rv"><h2><span class="hl">Men haqimda</span></h2>
-    <div><p>${esc(cfg.bio)}</p><a class="btn" href="/haqimda">Toʻliq oʻqish</a></div></div></section>`;
+    <div><p>${esc(cfg.bio)}</p><a class="btn" href="/haqimda">Töliq öqiş</a></div></div></section>`;
 
   // "Ijtimoiy faollik" va "Yutuqlar" dan qisqa koʻrinish (faqat yozuv boʻlsa).
   const activityBlock = latestActivity.length
-    ? `<section class="wrap s">${sectionHead("Ijtimoiy faollik", "Tadbirlar, uchrashuvlar va jamoaviy tashabbuslar.")}
+    ? `<section class="wrap s">${sectionHead("Ijtimoiy faollik", "Tadbirlar, uçraşuvlar va jamoaviy taşabbuslar.")}
         <div class="ach-grid">${latestActivity.map((item) => entryCard(item, actUrl(item))).join("")}</div>
-        <p class="mid"><a class="btn ghost" href="/faollik">Barchasini koʻrish</a></p></section>`
+        <p class="mid"><a class="btn ghost" href="/faollik">Barçasini köriş</a></p></section>`
     : "";
 
   const achievementsBlock = latestAchievements.length
-    ? `<section class="wrap s">${sectionHead("Yutuqlar", "Soʻnggi sertifikatlar, mukofotlar va natijalar.")}
+    ? `<section class="wrap s">${sectionHead("Yutuqlar", "Sönggi sertifikatlar, mukofotlar va natijalar.")}
         <div class="ach-grid">${latestAchievements.map((item) => entryCard(item, achUrl(item))).join("")}</div>
-        <p class="mid"><a class="btn ghost" href="/yutuqlar">Barchasini koʻrish</a></p></section>`
+        <p class="mid"><a class="btn ghost" href="/yutuqlar">Barçasini köriş</a></p></section>`
     : "";
 
   // Eski "Telegram kanal" bloki oʻrniga endi ijtimoiy tarmoqlar kartochkalari chiqadi.
   const socialBlock = Social.section(social, {
     title: "Ijtimoiy tarmoqlar",
-    subtitle: "Yangi yozuvlar va suhbatlar uchun sahifalarim.",
+    subtitle: "Yangi yozuvlar va suhbatlar uçun sahifalarim.",
   });
 
   return portrait + stats + sections + postsBlock + poemBlock + aboutBlock + activityBlock + achievementsBlock + socialBlock;
@@ -178,15 +178,15 @@ function listPage(sec) {
   const categories = [...new Set(items.map((post) => post.category).filter(Boolean))];
 
   const filters = categories.length > 1
-    ? `<div class="chips" role="group" aria-label="Kategoriya boʻyicha saralash">
+    ? `<div class="chips" role="group" aria-label="Kategoriya böyiça saralaş">
         <button type="button" data-c="" aria-pressed="true">Hammasi</button>
         ${categories.map((category) => `<button type="button" data-c="${esc(category)}" aria-pressed="false">${esc(category)}</button>`).join("")}
       </div>`
     : "";
 
   const grid = items.length
-    ? `<div class="pgrid">${items.map(postCard).join("")}</div><p class="mid"><button class="btn ghost" id="more" type="button" hidden>Koʻproq koʻrsatish</button></p>`
-    : note("Bu boʻlimda hozircha yozuv yoʻq.");
+    ? `<div class="pgrid">${items.map(postCard).join("")}</div><p class="mid"><button class="btn ghost" id="more" type="button" hidden>Köproq körsatiş</button></p>`
+    : note("Bu bölimda hozirça yozuv yöq.");
 
   return `<div class="wrap pg"><div class="ph"><h1><span class="hl">${esc(type.label)}</span></h1><p>${esc(type.hint)}</p></div>${filters}${grid}</div>`;
 }
@@ -215,7 +215,7 @@ function postPage(sec, id) {
     post.author,
     post.status,
     fmt(post.date),
-    post.type === "maqola" ? rtime(post.body) + " oʻqiladi" : "",
+    post.type === "maqola" ? rtime(post.body) + " öqiladi" : "",
   ]
     .filter(Boolean)
     .map((value) => (String(value).startsWith("<") ? value : `<span>${esc(value)}</span>`))
@@ -223,26 +223,26 @@ function postPage(sec, id) {
 
   const cover = safeUrl(post.cover, { local: true });
   const pager = older || newer
-    ? `<nav class="pager" aria-label="Boshqa yozuvlar">
+    ? `<nav class="pager" aria-label="Boşqa yozuvlar">
         ${older ? `<a href="${urlFor(older)}"><span>Oldingisi</span><b>${esc(older.title)}</b></a>` : "<span></span>"}
         ${newer ? `<a class="r" href="${urlFor(newer)}"><span>Keyingisi</span><b>${esc(newer.title)}</b></a>` : "<span></span>"}
       </nav>`
     : "";
 
   const relatedBlock = related.length
-    ? `<section class="rel"><h2>Oʻxshash yozuvlar</h2><div class="pgrid">${related.map(postCard).join("")}</div></section>`
+    ? `<section class="rel"><h2>Öxşaş yozuvlar</h2><div class="pgrid">${related.map(postCard).join("")}</div></section>`
     : "";
 
   return {
     post,
     html: `<div class="wrap pg"><article class="art ${esc(post.type)}">
-      <nav class="crumb" aria-label="Joylashuv"><a href="/">Bosh sahifa</a><span>/</span><a href="/${type.sec}">${esc(type.label)}</a></nav>
+      <nav class="crumb" aria-label="Joylaşuv"><a href="/">Boş sahifa</a><span>/</span><a href="/${type.sec}">${esc(type.label)}</a></nav>
       <div class="mt">${chips}</div>
       <h1>${esc(post.title)}</h1>
       ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(post.title)}" width="1200" height="750">` : ""}
       <div class="prose">${md(post.body)}</div>
       ${(post.tags || []).length ? `<ul class="tags">${post.tags.map((tag) => `<li><a href="/qidiruv?q=${encodeURIComponent(tag)}">#${esc(tag)}</a></li>`).join("")}</ul>` : ""}
-      <p style="margin-top:2rem"><button class="btn ghost sm" id="cp" type="button"><span>Havolani nusxalash</span></button></p>
+      <p style="margin-top:2rem"><button class="btn ghost sm" id="cp" type="button"><span>Havolani nusxalaş</span></button></p>
     </article>${pager}${relatedBlock}</div>`,
   };
 }
@@ -252,13 +252,13 @@ function aboutPage() {
   return `<div class="wrap pg"><div class="ph"><h1><span class="hl">Men haqimda</span></h1></div>
     <div class="prose ab-body">${md(cfg.about)}</div></div>` +
     // Kartochkalar bosh sahifadagi ijtimoiy tarmoqlar qatoriga olib boradi.
-    Social.section(social, { title: "Ijtimoiy tarmoqlar", subtitle: "Tanlagan tarmogʻingiz bosh sahifadagi qatorda ochiladi.", jump: true });
+    Social.section(social, { title: "Ijtimoiy tarmoqlar", subtitle: "Tanlagan tarmoğingiz boş sahifadagi qatorda oçiladi.", jump: true });
 }
 
 // Qidiruv sahifasi (natijalarni js pastdagi wire() chizadi).
-const searchPage = () => `<div class="wrap pg"><div class="ph"><h1><span class="hl">Qidirish</span></h1><p>Maqola, sheʼr, kitob, xotira, ijtimoiy faollik va yutuqlar ichidan qidirish.</p></div>
-  <div class="sbx"><label class="sr" for="q">Qidiruv soʻzi</label><input id="q" type="search" placeholder="Sarlavha, matn yoki teg boʻyicha" autocomplete="off"><button class="btn ghost" id="qc" type="button" hidden>Tozalash</button></div>
-  <p style="color:var(--mu)" id="qs" aria-live="polite">Qidirish uchun soʻz yozing. Lotin va kirill alifbosida yozish mumkin.</p>
+const searchPage = () => `<div class="wrap pg"><div class="ph"><h1><span class="hl">Qidiriş</span></h1><p>Maqola, şeʼr, kitob, xotira, ijtimoiy faollik va yutuqlar içidan qidiriş.</p></div>
+  <div class="sbx"><label class="sr" for="q">Qidiruv sözi</label><input id="q" type="search" placeholder="Sarlavha, matn yoki teg böyiça" autocomplete="off"><button class="btn ghost" id="qc" type="button" hidden>Tozalaş</button></div>
+  <p style="color:var(--mu)" id="qs" aria-live="polite">Qidiriş uçun söz yozing. Lotin va kirill alifbosida yoziş mumkin.</p>
   <div class="pgrid" id="qr"></div></div>`;
 
 /* ---------- 3. Yutuqlar va ijtimoiy faollik ---------- */
@@ -308,7 +308,7 @@ const activityCard = (item) => entryCard(item, actUrl(item));
 function entriesPage(items, options) {
   const categories = [...new Set(items.map((item) => item.category).filter(Boolean))];
   const filters = categories.length > 1
-    ? `<div class="chips" role="group" aria-label="Kategoriya boʻyicha saralash">
+    ? `<div class="chips" role="group" aria-label="Kategoriya böyiça saralaş">
         <button type="button" data-c="" aria-pressed="true">Hammasi</button>
         ${categories.map((category) => `<button type="button" data-c="${esc(category)}" aria-pressed="false">${esc(category)}</button>`).join("")}
       </div>`
@@ -324,24 +324,24 @@ function entriesPage(items, options) {
 // /yutuqlar — barcha eʼlon qilingan yutuqlar roʻyxati.
 const achievementsPage = () => entriesPage(publishedAchievements(), {
   title: "Yutuqlar",
-  lead: "Sertifikatlar, mukofotlar, diplomlar va erishilgan natijalar.",
+  lead: "Sertifikatlar, mukofotlar, diplomlar va erişilgan natijalar.",
   url: achUrl,
-  empty: "Hozircha yutuqlar qoʻshilmagan. Yozish panelidan yangi yutuq qoʻshishingiz mumkin.",
+  empty: "Hozirça yutuqlar qöşilmagan. Yoziş panelidan yangi yutuq qöşişingiz mumkin.",
 });
 
 // /faollik — ijtimoiy faollik yozuvlari roʻyxati.
 const activityPage = () => entriesPage(publishedActivity(), {
   title: "Ijtimoiy faollik",
-  lead: "Tadbirlar, uchrashuvlar, suhbatlar va jamoaviy tashabbuslar.",
+  lead: "Tadbirlar, uçraşuvlar, suhbatlar va jamoaviy taşabbuslar.",
   url: actUrl,
-  empty: "Hozircha yozuv qoʻshilmagan. Yozish panelidan tadbir yoki uchrashuv haqida yozishingiz mumkin.",
+  empty: "Hozirça yozuv qöşilmagan. Yoziş panelidan tadbir yoki uçraşuv haqida yozişingiz mumkin.",
 });
 
 // /yutuqlar/<id> yoki /faollik/<id> — bitta yozuv sahifasi (rasmlar galereyasi bilan).
 function entryPage(id, kind) {
   const config = kind === "faollik"
-    ? { items: publishedActivity(), base: "/faollik", label: "Ijtimoiy faollik", list: "Barcha yozuvlar" }
-    : { items: publishedAchievements(), base: "/yutuqlar", label: "Yutuqlar", list: "Barcha yutuqlar" };
+    ? { items: publishedActivity(), base: "/faollik", label: "Ijtimoiy faollik", list: "Barça yozuvlar" }
+    : { items: publishedAchievements(), base: "/yutuqlar", label: "Yutuqlar", list: "Barça yutuqlar" };
   const items = config.items;
   const item = items.find((entry) => entry.id === id);
   if (!item) return null;
@@ -361,36 +361,36 @@ function entryPage(id, kind) {
   const info = [
     ["Sana", fmt(item.date)],
     ["Kategoriya", item.category],
-    ["Tashkilot", item.organization],
+    ["Taşkilot", item.organization],
     ["Joy", item.location],
   ].filter(([, value]) => value);
 
   return {
     item,
     html: `<div class="wrap pg"><article class="art ach-detail">
-      <nav class="crumb" aria-label="Joylashuv"><a href="/">Bosh sahifa</a><span>/</span><a href="${config.base}">${esc(config.label)}</a></nav>
+      <nav class="crumb" aria-label="Joylaşuv"><a href="/">Boş sahifa</a><span>/</span><a href="${config.base}">${esc(config.label)}</a></nav>
       <div class="mt">${item.category ? `<span class="hl">${esc(item.category)}</span>` : ""}${fmt(item.date) ? `<span>${esc(fmt(item.date))}</span>` : ""}</div>
       <h1>${esc(item.title)}</h1>
       ${cover ? `<img class="cover" src="${esc(cover.src)}" alt="${esc(cover.alt)}" width="1200" height="750">${cover.caption ? `<p class="fig-cap">${esc(cover.caption)}</p>` : ""}` : ""}
       ${info.length ? `<dl class="ach-info">${info.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>` : ""}
       ${item.summary ? `<p class="ach-lead">${esc(item.summary)}</p>` : ""}
       ${item.body ? `<div class="prose">${md(item.body)}</div>` : ""}
-      ${external ? `<p><a class="btn" href="${esc(external)}" rel="noopener noreferrer" target="_blank">Havolani ochish${ARR}</a></p>` : ""}
+      ${external ? `<p><a class="btn" href="${esc(external)}" rel="noopener noreferrer" target="_blank">Havolani oçiş${ARR}</a></p>` : ""}
       ${gallery.length
-        ? `<section class="ach-gallery" aria-label="Qoʻshimcha rasmlar"><h2>Rasmlar</h2><div class="ach-gal-grid">${gallery
+        ? `<section class="ach-gallery" aria-label="Qöşimça rasmlar"><h2>Rasmlar</h2><div class="ach-gal-grid">${gallery
             .map((image) => `<figure><img src="${esc(image.src)}" alt="${esc(image.alt)}" loading="lazy" decoding="async" width="800" height="600"><figcaption>${esc(image.caption)}</figcaption></figure>`)
             .join("")}</div></section>`
         : ""}
       <p class="mid"><a class="btn ghost" href="${config.base}">${esc(config.list)}</a></p>
     </article>
     ${older || newer
-      ? `<nav class="pager" aria-label="Boshqa yozuvlar">${older ? `<a href="${entryUrl(older)}"><span>Oldingisi</span><b>${esc(older.title)}</b></a>` : "<span></span>"}${newer ? `<a class="r" href="${entryUrl(newer)}"><span>Keyingisi</span><b>${esc(newer.title)}</b></a>` : "<span></span>"}</nav>`
+      ? `<nav class="pager" aria-label="Boşqa yozuvlar">${older ? `<a href="${entryUrl(older)}"><span>Oldingisi</span><b>${esc(older.title)}</b></a>` : "<span></span>"}${newer ? `<a class="r" href="${entryUrl(newer)}"><span>Keyingisi</span><b>${esc(newer.title)}</b></a>` : "<span></span>"}</nav>`
       : ""}</div>`,
   };
 }
 
 // Manzil topilmadi.
-const notFoundPage = () => `<div class="wrap pg"><div class="ph"><h1><span class="hl">Sahifa topilmadi</span></h1><p>Bunday manzil yoʻq yoki yozuv oʻchirilgan.</p></div><p><a class="btn" href="/">Bosh sahifaga qaytish</a></p></div>`;
+const notFoundPage = () => `<div class="wrap pg"><div class="ph"><h1><span class="hl">Sahifa topilmadi</span></h1><p>Bunday manzil yöq yoki yozuv öçirilgan.</p></div><p><a class="btn" href="/">Boş sahifaga qaytiş</a></p></div>`;
 
 /* ---------- 4. Manzil (routing) va sahifa maʼlumotlari ---------- */
 
@@ -488,7 +488,7 @@ function render(first) {
   let head = { title: cfg.name, path: "/", image: "/images/og-cover.jpg" };
 
   if (failed) {
-    html = `<div class="wrap pg">${note("Maʼlumotni yuklab boʻlmadi. Internetni tekshirib, qayta urinib koʻring. Agar faylni kompyuterdan ikki marta bosib ochgan boʻlsangiz, VS Codeʼdagi “Go Live” orqali oching.")}<p style="margin-top:1.4rem"><button class="btn" id="retry" type="button">Qayta urinish</button></p></div>`;
+    html = `<div class="wrap pg">${note("Maʼlumotni yuklab bölmadi. Internetni tekşirib, qayta urinib köring. Agar faylni kompyuterdan ikki marta bosib oçgan bölsangiz, VS Codeʼdagi “Go Live” orqali oçing.")}<p style="margin-top:1.4rem"><button class="btn" id="retry" type="button">Qayta uriniş</button></p></div>`;
     head.title = "Xato | " + cfg.name;
   } else if (!parts.length) {
     html = homePage();
@@ -498,16 +498,16 @@ function render(first) {
     head = { title: `${type.label} | ${cfg.name}`, description: type.hint, path: "/" + type.sec };
   } else if (parts.length === 1 && parts[0] === "yutuqlar") {
     html = achievementsPage();
-    head = { title: `Yutuqlar | ${cfg.name}`, description: "Sertifikatlar, mukofotlar, diplomlar va erishilgan natijalar.", path: "/yutuqlar" };
+    head = { title: `Yutuqlar | ${cfg.name}`, description: "Sertifikatlar, mukofotlar, diplomlar va erişilgan natijalar.", path: "/yutuqlar" };
   } else if (parts.length === 1 && parts[0] === "faollik") {
     html = activityPage();
-    head = { title: `Ijtimoiy faollik | ${cfg.name}`, description: "Tadbirlar, uchrashuvlar, suhbatlar va jamoaviy tashabbuslar.", path: "/faollik" };
+    head = { title: `Ijtimoiy faollik | ${cfg.name}`, description: "Tadbirlar, uçraşuvlar, suhbatlar va jamoaviy taşabbuslar.", path: "/faollik" };
   } else if (parts.length === 1 && parts[0] === "haqimda") {
     html = aboutPage();
     head = { title: `Men haqimda | ${cfg.name}`, description: cfg.bio, path: "/haqimda" };
   } else if (parts.length === 1 && parts[0] === "qidiruv") {
     html = searchPage();
-    head = { title: `Qidirish | ${cfg.name}`, description: "Sayt ichidan maqola, sheʼr, kitob, faollik va yutuqlarni qidirish.", path: "/qidiruv" };
+    head = { title: `Qidiriş | ${cfg.name}`, description: "Sayt içidan maqola, şeʼr, kitob, faollik va yutuqlarni qidiriş.", path: "/qidiruv" };
   } else if (parts.length === 2 && SEC[parts[0]]) {
     const result = postPage(parts[0], parts[1]);
     if (result) {
@@ -608,7 +608,7 @@ function navHtml(parts) {
   links.push(`<a href="/haqimda"${current("haqimda")}>Men haqimda</a>`);
   // Tor ekranda qidiruv belgisi sarlavhaga sigʻmaydi, shuning uchun u menyu
   // ichida alohida havola boʻlib chiqadi (keng ekranda koʻrinmaydi).
-  links.push(`<a class="mq" href="/qidiruv"${current("qidiruv")}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>Qidirish</a>`);
+  links.push(`<a class="mq" href="/qidiruv"${current("qidiruv")}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>Qidiriş</a>`);
   return links.join("");
 }
 
@@ -617,22 +617,22 @@ function footerHtml() {
   const latest = visiblePosts().slice(0, 3);
   const socialMini = Social.footer(social);
   // Ijtimoiy tarmoqlar footerda ixcham (faqat belgilar) koʻrinishida chiqadi.
-  const contacts = socialMini + (cfg.email ? `<a class="ft-link" href="mailto:${esc(cfg.email)}" aria-label="Email orqali yozish"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5L12 13l8.5-5.5"/></svg></a>` : "")
-    + `<a class="ft-link" href="/qidiruv" aria-label="Qidirish"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></a>`;
+  const contacts = socialMini + (cfg.email ? `<a class="ft-link" href="mailto:${esc(cfg.email)}" aria-label="Email orqali yoziş"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5L12 13l8.5-5.5"/></svg></a>` : "")
+    + `<a class="ft-link" href="/qidiruv" aria-label="Qidiriş"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></a>`;
 
   return `<div class="ft"><div class="fg">
     <div class="fa"><a class="brand" href="/">${STAR.replace("<svg", '<svg width="26" height="26"')}<span>${esc(cfg.name)}</span></a>
       <p>${esc(cfg.bio)}</p><div class="soc-links">${contacts}</div></div>
-    <nav class="fb" aria-label="Pastki menyu"><h3>Boʻlimlar</h3><ul>
+    <nav class="fb" aria-label="Pastki menyu"><h3>Bölimlar</h3><ul>
       ${Object.entries(TYPES).map(([key, type]) => `<li><a href="/${type.sec}">${esc(type.label)}<small>${countOf(key)}</small></a></li>`).join("")}
       <li><a href="/faollik">Ijtimoiy faollik<small>${publishedActivity().length}</small></a></li>
       <li><a href="/yutuqlar">Yutuqlar<small>${publishedAchievements().length}</small></a></li>
       <li><a href="/haqimda">Men haqimda</a></li>
     </ul></nav>
-    <div class="fc"><h3>Yangi yozuvlar</h3>${latest.length ? `<ul>${latest.map((post) => `<li><a href="${urlFor(post)}">${esc(post.title)}</a></li>`).join("")}</ul>` : "<p>Hozircha yozuv yoʻq.</p>"}</div>
+    <div class="fc"><h3>Yangi yozuvlar</h3>${latest.length ? `<ul>${latest.map((post) => `<li><a href="${urlFor(post)}">${esc(post.title)}</a></li>`).join("")}</ul>` : "<p>Hozirça yozuv yöq.</p>"}</div>
   </div>
   <div class="fw" aria-hidden="true">${esc(cfg.author)}</div>
-  <div class="fl"><span>© ${new Date().getFullYear()} ${esc(cfg.author)}</span><span>Barcha huquqlar himoyalangan</span></div></div>`;
+  <div class="fl"><span>© ${new Date().getFullYear()} ${esc(cfg.author)}</span><span>Barça huquqlar himoyalangan</span></div></div>`;
 }
 
 /* ---------- 5. Sahifa ichidagi tugmalar va effektlar ---------- */
@@ -744,13 +744,13 @@ function wire(parts) {
       history.replaceState(null, "", terms.length ? `/qidiruv?q=${encodeURIComponent(query)}` : "/qidiruv");
       if (!terms.length) {
         results.innerHTML = "";
-        status.textContent = "Qidirish uchun soʻz yozing. Lotin va kirill alifbosida yozish mumkin.";
+        status.textContent = "Qidiriş uçun söz yozing. Lotin va kirill alifbosida yoziş mumkin.";
         return;
       }
       const found = index.filter((entry) => terms.every((term) => entry.hay.includes(term)));
       status.textContent = found.length
         ? `${found.length} ta natija topildi.`
-        : "Hech narsa topilmadi. Boshqa soʻz bilan urinib koʻring.";
+        : "Heç narsa topilmadi. Boşqa söz bilan urinib köring.";
       results.innerHTML = found
         .slice(0, 30)
         .map((entry) => (entry.kind === "post" ? postCard(entry.item) : entry.kind === "activity" ? activityCard(entry.item) : achievementCard(entry.item)))
@@ -785,7 +785,7 @@ function wire(parts) {
         label.textContent = "Manzil satridan nusxalang";
       }
       setTimeout(() => {
-        label.textContent = "Havolani nusxalash";
+        label.textContent = "Havolani nusxalaş";
       }, 2200);
     };
   }
@@ -885,7 +885,7 @@ function fx(root = document) {
 const closeMenu = () => {
   $("#hd").removeAttribute("data-open");
   $("#mb").setAttribute("aria-expanded", "false");
-  $("#mb").setAttribute("aria-label", "Menyuni ochish");
+  $("#mb").setAttribute("aria-label", "Menyuni oçiş");
 };
 
 /* ---------- 6. Ishga tushirish ---------- */
@@ -966,7 +966,7 @@ $(".skip").onclick = (event) => {
 $("#mb").onclick = () => {
   const open = $("#hd").toggleAttribute("data-open");
   $("#mb").setAttribute("aria-expanded", String(open));
-  $("#mb").setAttribute("aria-label", open ? "Menyuni yopish" : "Menyuni ochish");
+  $("#mb").setAttribute("aria-label", open ? "Menyuni yopiş" : "Menyuni oçiş");
 };
 
 addEventListener("keydown", (event) => {

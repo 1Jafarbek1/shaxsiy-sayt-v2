@@ -70,28 +70,28 @@ const AdminApp = {
           <label>Panel paroli
             <input name="password" type="password" autocomplete="current-password" required>
           </label>
-          ${UI.actions(['<button class="btn" type="submit">Kirish</button>'])}
+          ${UI.actions(['<button class="btn" type="submit">Kiriş</button>'])}
         </form>`
       : `<div class="note">
           Server hali sozlanmagan yoki sayt Netlify'da emas.
           Netlify'da <strong>ADMIN_PASSWORD</strong>, <strong>GITHUB_TOKEN</strong> va <strong>GITHUB_REPO</strong>
-          qiymatlarini kiriting (README'da batafsil yozilgan). Shundan keyin bu yerda parol maydoni chiqadi.
+          qiymatlarini kiriting (README'da batafsil yozilgan). Şundan keyin bu yerda parol maydoni çiqadi.
         </div>`;
 
-    $("#app").innerHTML = `<h1>Yozish paneliga kirish</h1>
-      <p class="muted">Bu sahifa faqat siz uchun. Kirgandan keyin yozuv, yutuq va ijtimoiy tarmoq sozlamalarini boshqarasiz.</p>
+    $("#app").innerHTML = `<h1>Yoziş paneliga kiriş</h1>
+      <p class="muted">Bu sahifa faqat siz uçun. Kirgandan keyin yozuv, yutuq va ijtimoiy tarmoq sozlamalarini boşqarasiz.</p>
       <h2>1-usul: server orqali (tavsiya etiladi)</h2>
-      <p class="muted">Parol va GitHub tokeni serverda saqlanadi, brauzerga koʻrinmaydi.</p>
+      <p class="muted">Parol va GitHub tokeni serverda saqlanadi, brauzerga körinmaydi.</p>
       ${serverBlock}
       <h2>2-usul: GitHub token bilan (zaxira)</h2>
       <details class="note">
-        <summary>Bu usulni faqat server ishlamasa ishlating</summary>
-        <p>Token brauzerda saqlanadi. Boshqa kompyuterda ishlatib boʻlmaydi va uni hech kimga bermang.</p>
+        <summary>Bu usulni faqat server işlamasa işlating</summary>
+        <p>Token brauzerda saqlanadi. Boşqa kompyuterda işlatib bölmaydi va uni heç kimga bermang.</p>
         <form class="form" id="login-github">
-          ${UI.field({ name: "repo", label: "Repo (foydalanuvchi/repo-nomi)", value: savedRepo, placeholder: "foydalanuvchi/shaxsiy-sayt" })}
+          ${UI.field({ name: "repo", label: "Repo (foydalanuvçi/repo-nomi)", value: savedRepo, placeholder: "foydalanuvchi/shaxsiy-sayt" })}
           ${UI.field({ name: "branch", label: "Branch", value: "main" })}
           <label>Token<input name="token" type="password" autocomplete="off"></label>
-          ${UI.actions(['<button class="btn g" type="submit">GitHub bilan ulanish</button>'])}
+          ${UI.actions(['<button class="btn g" type="submit">GitHub bilan ulaniş</button>'])}
         </form>
       </details>
       ${UI.msgSlot()}`;
@@ -103,7 +103,7 @@ const AdminApp = {
       serverForm.onsubmit = async (event) => {
         event.preventDefault();
         UI.setBusy(serverForm, true);
-        UI.message("Tekshirilmoqda…");
+        UI.message("Tekşirilmoqda…");
         try {
           await Store.loginServer(serverForm.password.value);
           await this.loadData();
@@ -197,9 +197,9 @@ const AdminApp = {
     });
     $$("[data-logout]").forEach((button) => {
       button.onclick = () => {
-        if (!UI.confirm("Paneldan chiqilsinmi? Sozlamalar va yozuvlar saqlanib qoladi.")) return;
+        if (!UI.confirm("Paneldan çiqilsinmi? Sozlamalar va yozuvlar saqlanib qoladi.")) return;
         Store.logout();
-        this.loginScreen("Chiqdingiz.");
+        this.loginScreen("Çiqdingiz.");
       };
     });
 
@@ -224,10 +224,10 @@ const AdminApp = {
       { view: "alifbo", label: "Alifbo" },
       { view: "settings", label: "Sayt sozlamalari" },
     ];
-    return `<nav class="anav" aria-label="Panel boʻlimlari">
+    return `<nav class="anav" aria-label="Panel bölimlari">
       ${items.map((item) => `<button type="button" data-nav="${item.view}">${esc(item.label)}</button>`).join("")}
-      <a href="../" target="_blank" rel="noopener">Saytni ochish</a>
-      <button type="button" class="danger" data-logout>Chiqish</button>
+      <a href="../" target="_blank" rel="noopener">Saytni oçiş</a>
+      <button type="button" class="danger" data-logout>Çiqiş</button>
     </nav>`;
   },
 };

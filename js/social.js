@@ -15,26 +15,26 @@
 // Ranglar ataylab och (pastel) tanlangan: qorongʻi matn yaxshi oʻqiladi.
 // Admin panelda har bir platformaning rangini oʻzgartirish mumkin.
 const SOCIAL_DEFAULTS = [
-  { id: "telegram", name: "Telegram", icon: "telegram", action: "Obuna boʻlish", bg: "#E7F4FB", border: "#B5DDEF", text: "#0B2B3A", iconColor: "#1B93C9" },
-  { id: "instagram", name: "Instagram", icon: "instagram", action: "Kuzatish", bg: "#FDEBF3", border: "#F3C0D9", text: "#3B0A22", iconColor: "#C13584" },
-  { id: "youtube", name: "YouTube", icon: "youtube", action: "Obuna boʻlish", bg: "#FEECEC", border: "#F5C2C2", text: "#3A0A0A", iconColor: "#D62828" },
-  { id: "tiktok", name: "TikTok", icon: "tiktok", action: "Kuzatish", bg: "#EDEDF2", border: "#CFCFDA", text: "#111118", iconColor: "#111118" },
-  { id: "facebook", name: "Facebook", icon: "facebook", action: "Kuzatish", bg: "#EAF1FE", border: "#B7CDF7", text: "#0B2450", iconColor: "#1877F2" },
-  { id: "whatsapp", name: "WhatsApp", icon: "whatsapp", action: "Bogʻlanish", bg: "#E8F9EE", border: "#B4E7C7", text: "#08301A", iconColor: "#128C4A" },
-  { id: "x", name: "X (Twitter)", icon: "x", action: "Kuzatish", bg: "#111118", border: "#33333F", text: "#FFFFFF", iconColor: "#FFFFFF" },
-  { id: "linkedin", name: "LinkedIn", icon: "linkedin", action: "Kuzatish", bg: "#E9F2FB", border: "#B7D2F0", text: "#06304F", iconColor: "#0A66C2" },
-  { id: "snapchat", name: "Snapchat", icon: "snapchat", action: "Kuzatish", bg: "#FFFBE0", border: "#EFE49A", text: "#2E2A00", iconColor: "#8A8200" },
-  { id: "pinterest", name: "Pinterest", icon: "pinterest", action: "Kuzatish", bg: "#FDECEF", border: "#F3BDC7", text: "#3E0710", iconColor: "#BD081C" },
-  { id: "reddit", name: "Reddit", icon: "reddit", action: "Kuzatish", bg: "#FEEFE8", border: "#F6C6B2", text: "#3A1004", iconColor: "#D93A00" },
-  { id: "vk", name: "VKontakte", icon: "vk", action: "Kuzatish", bg: "#E9F1FE", border: "#B6CDF7", text: "#062A5A", iconColor: "#0077FF" },
-  { id: "threads", name: "Threads", icon: "threads", action: "Kuzatish", bg: "#101014", border: "#33333B", text: "#FFFFFF", iconColor: "#FFFFFF" },
-  { id: "substack", name: "Substack", icon: "substack", action: "Obuna boʻlish", bg: "#FFF0E8", border: "#F7C7AC", text: "#3A1504", iconColor: "#C24A0E" },
-  { id: "twitch", name: "Twitch", icon: "twitch", action: "Obuna boʻlish", bg: "#F3ECFE", border: "#D6C2F8", text: "#24094F", iconColor: "#7A35D6" },
-  { id: "wechat", name: "WeChat", icon: "wechat", action: "Bogʻlanish", bg: "#E9F9EE", border: "#B6E8C6", text: "#06301A", iconColor: "#0B9E52" },
-  { id: "viber", name: "Viber", icon: "viber", action: "Bogʻlanish", bg: "#F1EEFE", border: "#CFC6FA", text: "#1E1145", iconColor: "#5A45CF" },
-  { id: "discord", name: "Discord", icon: "discord", action: "Qoʻshilish", bg: "#EEF0FE", border: "#C4CAFA", text: "#10173D", iconColor: "#4752C4" },
-  { id: "medium", name: "Medium", icon: "medium", action: "Obuna boʻlish", bg: "#111111", border: "#333333", text: "#FFFFFF", iconColor: "#FFFFFF" },
-  { id: "tumblr", name: "Tumblr", icon: "tumblr", action: "Kuzatish", bg: "#EEF1F6", border: "#C6CEDC", text: "#141A26", iconColor: "#36465D" },
+  { id: "telegram", name: "Telegram", icon: "telegram", action: "Obuna böliş", bg: "#E7F4FB", border: "#B5DDEF", text: "#0B2B3A", iconColor: "#1B93C9" },
+  { id: "instagram", name: "Instagram", icon: "instagram", action: "Kuzatiş", bg: "#FDEBF3", border: "#F3C0D9", text: "#3B0A22", iconColor: "#C13584" },
+  { id: "youtube", name: "YouTube", icon: "youtube", action: "Obuna böliş", bg: "#FEECEC", border: "#F5C2C2", text: "#3A0A0A", iconColor: "#D62828" },
+  { id: "tiktok", name: "TikTok", icon: "tiktok", action: "Kuzatiş", bg: "#EDEDF2", border: "#CFCFDA", text: "#111118", iconColor: "#111118" },
+  { id: "facebook", name: "Facebook", icon: "facebook", action: "Kuzatiş", bg: "#EAF1FE", border: "#B7CDF7", text: "#0B2450", iconColor: "#1877F2" },
+  { id: "whatsapp", name: "WhatsApp", icon: "whatsapp", action: "Boğlaniş", bg: "#E8F9EE", border: "#B4E7C7", text: "#08301A", iconColor: "#128C4A" },
+  { id: "x", name: "X (Twitter)", icon: "x", action: "Kuzatiş", bg: "#111118", border: "#33333F", text: "#FFFFFF", iconColor: "#FFFFFF" },
+  { id: "linkedin", name: "LinkedIn", icon: "linkedin", action: "Kuzatiş", bg: "#E9F2FB", border: "#B7D2F0", text: "#06304F", iconColor: "#0A66C2" },
+  { id: "snapchat", name: "Snapchat", icon: "snapchat", action: "Kuzatiş", bg: "#FFFBE0", border: "#EFE49A", text: "#2E2A00", iconColor: "#8A8200" },
+  { id: "pinterest", name: "Pinterest", icon: "pinterest", action: "Kuzatiş", bg: "#FDECEF", border: "#F3BDC7", text: "#3E0710", iconColor: "#BD081C" },
+  { id: "reddit", name: "Reddit", icon: "reddit", action: "Kuzatiş", bg: "#FEEFE8", border: "#F6C6B2", text: "#3A1004", iconColor: "#D93A00" },
+  { id: "vk", name: "VKontakte", icon: "vk", action: "Kuzatiş", bg: "#E9F1FE", border: "#B6CDF7", text: "#062A5A", iconColor: "#0077FF" },
+  { id: "threads", name: "Threads", icon: "threads", action: "Kuzatiş", bg: "#101014", border: "#33333B", text: "#FFFFFF", iconColor: "#FFFFFF" },
+  { id: "substack", name: "Substack", icon: "substack", action: "Obuna böliş", bg: "#FFF0E8", border: "#F7C7AC", text: "#3A1504", iconColor: "#C24A0E" },
+  { id: "twitch", name: "Twitch", icon: "twitch", action: "Obuna böliş", bg: "#F3ECFE", border: "#D6C2F8", text: "#24094F", iconColor: "#7A35D6" },
+  { id: "wechat", name: "WeChat", icon: "wechat", action: "Boğlaniş", bg: "#E9F9EE", border: "#B6E8C6", text: "#06301A", iconColor: "#0B9E52" },
+  { id: "viber", name: "Viber", icon: "viber", action: "Boğlaniş", bg: "#F1EEFE", border: "#CFC6FA", text: "#1E1145", iconColor: "#5A45CF" },
+  { id: "discord", name: "Discord", icon: "discord", action: "Qöşiliş", bg: "#EEF0FE", border: "#C4CAFA", text: "#10173D", iconColor: "#4752C4" },
+  { id: "medium", name: "Medium", icon: "medium", action: "Obuna böliş", bg: "#111111", border: "#333333", text: "#FFFFFF", iconColor: "#FFFFFF" },
+  { id: "tumblr", name: "Tumblr", icon: "tumblr", action: "Kuzatiş", bg: "#EEF1F6", border: "#C6CEDC", text: "#141A26", iconColor: "#36465D" },
 ];
 
 // Standart platformalarning boʻsh nusxasi (sayt birinchi marta ochilganda ishlatiladi).
@@ -121,7 +121,7 @@ function socialCardMarkup(platform) {
   if (!href) return "";
   const label = `${platform.name}${platform.action ? " — " + platform.action : ""}`;
   return `<a class="soc-card" href="${esc(href)}" target="_blank" rel="noopener noreferrer"
-    aria-label="${esc(label + " (yangi oynada ochiladi)")}"
+    aria-label="${esc(label + " (yangi oynada oçiladi)")}"
     style="--s-bg:${esc(platform.bg)};--s-bd:${esc(platform.border)};--s-tx:${esc(platform.text)};--s-ic:${esc(platform.iconColor)}">
     <span class="soc-ic" aria-hidden="true">${socialIconMarkup(platform)}</span>
     <span class="soc-body">
@@ -136,14 +136,14 @@ function socialCardMarkup(platform) {
 // bosh sahifadagi ijtimoiy tarmoqlar qatoriga olib boradi.
 function socialJumpMarkup(platform) {
   return `<a class="soc-card" href="/#ijtimoiy"
-    aria-label="${esc(platform.name + " — bosh sahifadagi ijtimoiy tarmoqlar qatoriga oʻtish")}"
+    aria-label="${esc(platform.name + " — boş sahifadagi ijtimoiy tarmoqlar qatoriga ötiş")}"
     style="--s-bg:${esc(platform.bg)};--s-bd:${esc(platform.border)};--s-tx:${esc(platform.text)};--s-ic:${esc(platform.iconColor)}">
     <span class="soc-ic" aria-hidden="true">${socialIconMarkup(platform)}</span>
     <span class="soc-body">
       <span class="soc-name">${esc(platform.name)}</span>
       ${platform.description ? `<span class="soc-desc">${esc(platform.description)}</span>` : ""}
     </span>
-    <span class="soc-act">Bosh sahifa<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="soc-act">Boş sahifa<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a>`;
 }
 
@@ -158,7 +158,7 @@ const Social = {
     const platforms = visiblePlatforms(config);
     if (!platforms.length) return ""; // Havola kiritilmagan boʻlsa, boʻlim umuman chiqmaydi.
     const title = options.title || "Ijtimoiy tarmoqlar";
-    const subtitle = options.subtitle || "Yangi yozuvlar va suhbatlar uchun sahifalarim.";
+    const subtitle = options.subtitle || "Yangi yozuvlar va suhbatlar uçun sahifalarim.";
     // options.jump — kartochkalar bosh sahifadagi qatorga olib boradi.
     const draw = options.jump ? socialJumpMarkup : socialCardMarkup;
     return `<section class="wrap s" id="ijtimoiy">
@@ -174,7 +174,7 @@ const Social = {
     return `<div class="soc-mini">${platforms
       .map(
         (platform) => `<a href="${esc(safeUrl(platform.url))}" target="_blank" rel="noopener noreferrer"
-          aria-label="${esc(platform.name + " (yangi oynada ochiladi)")}"
+          aria-label="${esc(platform.name + " (yangi oynada oçiladi)")}"
           style="--s-ic:${esc(platform.iconColor)};--s-bd:${esc(platform.border)};--s-bg:${esc(platform.bg)}">${socialIconMarkup(platform)}</a>`
       )
       .join("")}</div>`;
