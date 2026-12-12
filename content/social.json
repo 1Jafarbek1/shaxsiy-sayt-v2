@@ -299,6 +299,21 @@
       "enabled": true,
       "order": 20,
       "custom": false
+    },
+        {
+      "id": "spotify",
+      "name": "Spotify",
+      "url": "",
+      "description": "",
+      "action": "Kuzatiş",
+      "icon": "spotify",
+      "bg": "#eef1f6",
+      "border": "#c6cedc",
+      "text": "#141a26",
+      "iconColor": "#36465d",
+      "enabled": true,
+      "order": 20,
+      "custom": false
     }
   ]
 }
