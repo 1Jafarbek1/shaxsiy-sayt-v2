@@ -1,5 +1,23 @@
 [
   {
+    "id": "anglamay-ozim-f2yu",
+    "type": "sher",
+    "title": "Anglamay özim!",
+    "date": "2026-05-16",
+    "excerpt": "Jim turib sezdim, keraksiz özim...",
+    "category": "Şe’r",
+    "tags": [
+      "şer"
+    ],
+    "author": "Ja'far ibn Jurabek",
+    "status": "",
+    "cover": "",
+    "body": "Jim turib sezdim, keraksiz özim,\nKöplarga degandim, keraksan qözim.\nKeraksiz insonligim, kördiku közim,\nSekingina sayradi sözim, anglamay özim.\n\nKeldilar tezlikda, ketarlar sekin,\nXiyonatlar köpdir, közlarim bekin.\nKörmay qolay axir barçasi tekin,\nSekingina sayradi sözim, anglamay özim.\n\nMaylida, keraksiz desalar ular,\nSotilib qolsam sokin, ular kular.\nTaslim bölaman endi hursand bular,\nSekingina sayradi sözim, anglamay özim.\n\nTaslim böldim mana, keçiring ona,\nDardlarimga davomi bu qoronğu xona.\nEndi ketgim yöqdir, yordam bering ona,\nSekingina sayradi sözim, anglamay özim.\n\nDunyoning işilari qiynarkan asli,\nYomonlar bordir asli pastdir nasli.\nHasta atlati sokin bu yurak asli,\nSekingina sayradi sözim, anglamay özim.\n\nDeyarlar sotib, aldadim seni,\nFaqat hafa bölma, keçirgin meni.\nIltimos sizdan tinç qöying meni,\nSekingina sayradi sözim, anglamay özim.",
+    "script": "lotin",
+    "featured": false,
+    "draft": false
+  },
+  {
     "id": "qalbimdasam-alloxim-kadir-akel-221a",
     "type": "kitob",
     "title": "Qalbimdasam Alloxim - Kadir Akel",
