@@ -1,5 +1,28 @@
 [
   {
+    "id": "udacity-full-stack-developer-certificate-kdaf",
+    "title": "Udacity - Full stack developer certificate",
+    "summary": "Coursera.org saytida taşkillaştirilgan Bir million dasturçi loyixasiga binoan Udacity kompaniyasi tomonidan taqdim etilgan Full stack developer tasdiqlovçi sertifikat.",
+    "body": "Coursera.org saytida taşkillaştirilgan Bir million dasturçi loyixasiga binoan Udacity kompaniyasi tomonidan taqdim etilgan Full stack developer tasdiqlovçi sertifikat. 2023-yil 13-yanvar kuni kursni töliq tugatib erişilgan kiçik yutuq.",
+    "date": "2023-01-13",
+    "category": "Sertifikat",
+    "organization": "",
+    "location": "",
+    "url": "",
+    "images": [
+      {
+        "src": "images/mxkikaaq15yj-photo-2026-12-12-19-26-57.jpg",
+        "caption": "",
+        "alt": "Udacity - Full stack developer certificate"
+      }
+    ],
+    "status": "published",
+    "script": "lotin",
+    "order": 0,
+    "createdAt": "2026-12-12T14:32:14.150Z",
+    "updatedAt": "2026-12-12T14:32:14.150Z"
+  },
+  {
     "id": "cefr-overall-55-9kip",
     "title": "CEFR - Overall 55",
     "summary": "CEFR imtihonidan Overall 55 natija",
