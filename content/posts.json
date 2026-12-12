@@ -1,5 +1,23 @@
 [
   {
+    "id": "rivoyat-rgyy",
+    "type": "sher",
+    "title": "Rivoyat",
+    "date": "2026-02-12",
+    "excerpt": "Örnini bosa olmasman özga bir yorni...",
+    "category": "Şe’r",
+    "tags": [
+      "şer"
+    ],
+    "author": "Ja'far ibn Jurabek",
+    "status": "",
+    "cover": "",
+    "body": "Örnini bosa olmasman özga bir yorni,\nNafs ketidan yurib, töyarkan qorni.\nPisand ham qilmaskan özga bir zorni,\nÖzidan past qöyar bölgan xorni.\n\nIşq şarobin içib, mast bölganman,\nAlamim deya özimdan, qad olganman.\nBu yoruğ olamda, özim qolganman.\nUmrim davomida, unga boğlanganman.\n\nBalki u işonmas, mening sevgimga,\nUning qalbi doimo, tölar mehrimga.\nUning örni bordir mening qalbimda\nÖrab olgaydir bir kun, turgan joyimda.\n\nŞubxalar girdobi, tortar öziga,\nE’tiborli bölgin, aytar söziga. \nYomon körinasan, körar köziga, \nSöylaydi tiqilsa, alam böğziga.\n\nAybsiz aybdor, qildingiz sizlar, \nYemagan somsaga, tölaymiz bizlar. \nAtrofda köpdir gözal qizlar, \nGor mehri uyğonsa u ham \"sizlar\"\n\nTamom böldim endi ketsam arzirmi? \nUni köngli oğrisa, bu maning qarzimmi? \nAyta olmay, şe’r yozsam bu ham arzimmi? \nGar bugun ölsam, hayotim keraksizmi?\n",
+    "script": "lotin",
+    "featured": false,
+    "draft": false
+  },
+  {
     "id": "anglamay-ozim-f2yu",
     "type": "sher",
     "title": "Anglamay özim!",
