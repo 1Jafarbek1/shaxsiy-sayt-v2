@@ -35,6 +35,7 @@ const SOCIAL_DEFAULTS = [
   { id: "discord", name: "Discord", icon: "discord", action: "Qöşiliş", bg: "#EEF0FE", border: "#C4CAFA", text: "#10173D", iconColor: "#4752C4" },
   { id: "medium", name: "Medium", icon: "medium", action: "Obuna böliş", bg: "#111111", border: "#333333", text: "#FFFFFF", iconColor: "#FFFFFF" },
   { id: "tumblr", name: "Tumblr", icon: "tumblr", action: "Kuzatiş", bg: "#EEF1F6", border: "#C6CEDC", text: "#141A26", iconColor: "#36465D" },
+  { id: "spotify", name: "Spotify", icon: "spotify", action: "Kuzatiş", bg: "#EEF1F6", border: "#C6CEDC", text: "#141A26", iconColor: "#36465D" },
 ];
 
 // Standart platformalarning boʻsh nusxasi (sayt birinchi marta ochilganda ishlatiladi).
