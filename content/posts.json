@@ -2,9 +2,9 @@
   {
     "id": "qalbimdasam-alloxim-kadir-akel-221a",
     "type": "kitob",
-    "title": "Қалбимдасам Аллохим - Кадир Акел",
+    "title": "Qalbimdasam Alloxim - Kadir Akel",
     "date": "2025-04-17",
-    "excerpt": "Сабр - сабр орқали куп йутуқларга еришиш мумкин, хар доим хам хаммаси йахши булавермайди албатта сабр ва шукур ила малум бир муддатдан сунг барчаси уз изига тушиб кетади.",
+    "excerpt": "Sabr - sabr orqali kup yutuqlarga erişiş mumkin, xar doim xam xammasi yaxşi bulavermaydi albatta sabr va şukur ila malum bir muddatdan sung barçasi uz iziga tuşib ketadi.",
     "category": "Kitob",
     "tags": [
       "roman",
@@ -12,9 +12,10 @@
       "kadir akel"
     ],
     "author": "Kadir Akel",
-    "status": "O'qidim",
+    "status": "Öqidim",
     "cover": "images/mxj11xws291b-photo-2026-12-11-18-32-19.jpg",
-    "body": "Сабр - сабр орқали куп йутуқларга еришиш мумкин, хар доим хам хаммаси йахши булавермайди албатта сабр ва шукур ила малум бир муддатдан сунг барчаси уз изига тушиб кетади.\n\nСабрсизлик ортидан албатта ношукурликни йетаклаб келади, агарда иккисидан бири булмаса демак иккинчиси хам тез орада йуқолади.\n\nШукур ва сабр ила йетук марралар сохиби йоки сохибаси булиш мумкин…",
+    "body": "Sabr - sabr orqali kup yutuqlarga erişiş mumkin, xar doim xam xammasi yaxşi bulavermaydi albatta sabr va şukur ila malum bir muddatdan sung barçasi uz iziga tuşib ketadi.\n\nSabrsizlik ortidan albatta noşukurlikni yetaklab keladi, agarda ikkisidan biri bulmasa demak ikkinçisi xam tez orada yuqoladi.\n\nŞukur va sabr ila yetuk marralar soxibi yoki soxibasi buliş mumkin…",
+    "script": "kirill",
     "featured": false,
     "draft": false
   },
