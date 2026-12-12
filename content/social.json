@@ -299,21 +299,6 @@
       "enabled": true,
       "order": 20,
       "custom": false
-    },
-    {
-      "id": "spotify-custom",
-      "name": "Spotify",
-      "url": "",
-      "description": "",
-      "action": "Kuzatiş",
-      "icon": "spotify",
-      "bg": "#e7f4fb",
-      "border": "#b5ddef",
-      "text": "#0b2b3a",
-      "iconColor": "#1b93c9",
-      "enabled": false,
-      "order": 21,
-      "custom": true
     }
   ]
 }
