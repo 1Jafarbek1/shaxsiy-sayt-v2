@@ -45,6 +45,8 @@ const PostsView = {
     };
 
     const typeOptions = Object.entries(TYPES).map(([key, type]) => ({ value: key, label: type.one }));
+    // Matn qaysi alifboda ekanini taxmin qilamiz (yozuvda saqlangan boʻlsa, shuni olamiz).
+    const script = value.script || Alifbo.guess(`${value.title || ""} ${value.body || ""}`);
 
     return `<h1>${post ? "Yozuvni tahrirlash" : "Yangi yozuv"}</h1>
       <!-- novalidate: xato xabarlari oʻzbekcha boʻlishi uchun oʻz tekshiruvimiz ishlaydi. -->
@@ -63,6 +65,19 @@ const PostsView = {
           ${UI.field({ name: "author", label: "Muallif (kitob uchun)", value: value.author || "" })}
           ${UI.field({ name: "status", label: "Holati (kitob uchun)", value: value.status || "", hint: "Masalan: Oʻqidim" })}
         </div>
+
+        <fieldset>
+          <legend>Til va alifbo</legend>
+          ${UI.select({
+            name: "script",
+            label: "Matn qaysi tilda yozilgan?",
+            value: script,
+            items: Alifbo.options(),
+            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga oʻgiriladi.",
+          })}
+          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantirish</button></p>
+          <p class="hint">Tugma matnni yangi harflarga oʻtkazadi. Saqlash siz bosgandan keyin boʻladi, shuning uchun natijani oʻqib chiqing.</p>
+        </fieldset>
 
         <fieldset>
           <legend>Muqova rasmi</legend>
@@ -145,6 +160,23 @@ const PostsView = {
       if (!box.hidden) box.innerHTML = md(form.body.value);
     };
 
+    // Alifbo: tanlangan tilga qarab matnni yangi harflarga oʻtkazadi.
+    const convertButton = $("[data-alifbo]", form);
+    if (convertButton) {
+      convertButton.onclick = () => {
+        const mode = form.script.value;
+        if (mode === "rus") {
+          UI.message("Rus yoki ingliz matni tanlangan: matn tegilmadi.", "warn");
+          return;
+        }
+        const count = Alifbo.convertFields(form, mode, ["title", "excerpt", "category", "tags", "author", "status", "body"]);
+        UI.message(
+          count ? `Matn yangi alifboga oʻtkazildi (${count} maydon). Tekshirib, saqlang.` : "Oʻzgartirish kerak boʻlgan harf topilmadi.",
+          count ? "ok" : ""
+        );
+      };
+    }
+
     // Oʻchirish (ikki marta tasdiqlash bilan).
     const deleteButton = $("[data-delete]", form);
     if (deleteButton) {
@@ -186,6 +218,7 @@ const PostsView = {
         status: String(data.status || "").trim(),
         cover: String(data.cover || "").trim(),
         body: String(data.body || ""),
+        script: ["lotin", "kirill", "rus"].includes(data.script) ? data.script : "lotin",
         featured: !!data.featured,
         draft: !!data.draft,
       };

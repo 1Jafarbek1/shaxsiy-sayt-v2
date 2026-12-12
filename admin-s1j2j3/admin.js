@@ -182,6 +182,7 @@ const AdminApp = {
       achievements: () => AchievementsView.list(),
       "ach-editor": () => AchievementsView.editor(this.state.achievementId),
       social: () => SocialView.html(),
+      alifbo: () => AlifboView.html(),
       settings: () => SettingsView.html(),
     };
     const view = views[this.state.view] || views.posts;
@@ -207,6 +208,7 @@ const AdminApp = {
     if (this.state.view === "activity" || this.state.view === "act-editor") ActivityView.bind();
     if (this.state.view === "achievements" || this.state.view === "ach-editor") AchievementsView.bind();
     if (this.state.view === "social") SocialView.bind();
+    if (this.state.view === "alifbo") AlifboView.bind();
     if (this.state.view === "settings") SettingsView.bind();
 
     if (message) UI.message(message, type);
@@ -219,6 +221,7 @@ const AdminApp = {
       { view: "activity", label: "Ijtimoiy faollik" },
       { view: "achievements", label: "Yutuqlar" },
       { view: "social", label: "Ijtimoiy tarmoqlar" },
+      { view: "alifbo", label: "Alifbo" },
       { view: "settings", label: "Sayt sozlamalari" },
     ];
     return `<nav class="anav" aria-label="Panel boʻlimlari">

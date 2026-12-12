@@ -17,6 +17,18 @@ const SettingsView = {
         ${UI.textarea({ name: "bio", label: "Qisqa tarjimai hol (footerda ham chiqadi)", value: site.bio, rows: 5 })}
         ${UI.textarea({ name: "about", label: "“Men haqimda” sahifasi", value: site.about, rows: 16, hint: "## sarlavha, oddiy matn, - roʻyxat, **qalin** ishlatiladi." })}
         ${UI.field({ name: "email", label: "Email (ixtiyoriy)", value: site.email, type: "email" })}
+        <fieldset>
+          <legend>Til va alifbo</legend>
+          ${UI.select({
+            name: "script",
+            label: "Matn qaysi tilda yozilgan?",
+            value: Alifbo.guess(`${site.tagline || ""} ${site.about || ""}`),
+            items: Alifbo.options(),
+            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga oʻgiriladi.",
+          })}
+          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantirish</button></p>
+          <p class="hint">Tugma matnni yangi harflarga oʻtkazadi. Saqlash siz bosgandan keyin boʻladi.</p>
+        </fieldset>
         <p class="note">Ijtimoiy tarmoq havolalari va ranglari «Ijtimoiy tarmoqlar» boʻlimida boshqariladi. Telegram havolasi avtomatik shu boʻlimga koʻchirilgan.</p>
         ${UI.actions(['<button class="btn" type="submit">Saqlash</button>', '<button class="btn g" type="button" data-back>Bekor qilish</button>'])}
         ${UI.msgSlot()}
@@ -27,6 +39,23 @@ const SettingsView = {
     const form = document.getElementById("settings-form");
     if (!form) return;
     $("[data-back]", form).onclick = () => AdminApp.go("posts");
+
+    // Alifbo: tanlangan tilga qarab matnni yangi harflarga oʻtkazadi.
+    const convertButton = $("[data-alifbo]", form);
+    if (convertButton) {
+      convertButton.onclick = () => {
+        const mode = form.script.value;
+        if (mode === "rus") {
+          UI.message("Rus yoki ingliz matni tanlangan: matn tegilmadi.", "warn");
+          return;
+        }
+        const count = Alifbo.convertFields(form, mode, ["name", "author", "tagline", "intro", "bio", "about"]);
+        UI.message(
+          count ? `Matn yangi alifboga oʻtkazildi (${count} maydon). Tekshirib, saqlang.` : "Oʻzgartirish kerak boʻlgan harf topilmadi.",
+          count ? "ok" : ""
+        );
+      };
+    }
 
     form.onsubmit = async (event) => {
       event.preventDefault();

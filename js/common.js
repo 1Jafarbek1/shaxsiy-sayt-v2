@@ -93,14 +93,20 @@ const UPPER_CYRILLIC_MAP = Object.fromEntries(
 // Matnni qidiruvga tayyorlaydi:
 // 1) kichik harflarga aylantiradi, 2) kirillni lotinga oʻgiradi,
 // 3) oʻzbekcha apostroflarni (o‘, o', g‘, g') olib tashlaydi,
-// 4) harf va raqamlardan boshqa belgilarni boʻsh joyga almashtiradi.
-// Natijada "O‘zbekiston" va "ozbekiston" bir xil koʻrinishga keladi.
+// 4) yangi harflarni (ö, ğ, ş, ç) oddiy lotin koʻrinishiga keltiradi,
+// 5) harf va raqamlardan boshqa belgilarni boʻsh joyga almashtiradi.
+// Natijada "O‘zbekiston", "ozbekiston" va "Özbekiston" bir xil koʻrinishga keladi.
+// Shu tufayli kim eski harf bilan yozsa ham, yangi harf bilan yozsa ham topadi.
 function norm(value) {
   return String(value || "")
     .replace(/[‘’ʻʼ`´]/g, "'")
     .replace(/[А-яЁёЎўҚқҒғҲҳ]/g, (char) => UPPER_CYRILLIC_MAP[char] || CYRILLIC_MAP[char] || char)
     .toLowerCase()
     .replace(/'/g, "")
+    .replace(/[óö]/g, "o")
+    .replace(/[ğ]/g, "g")
+    .replace(/[ş]/g, "sh")
+    .replace(/[ç]/g, "ch")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }

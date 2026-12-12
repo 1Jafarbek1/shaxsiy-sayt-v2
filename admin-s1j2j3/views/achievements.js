@@ -64,6 +64,8 @@ const AchievementsView = {
     AchievementsView.images = Array.isArray(value.images) ? value.images.map((image) => ({ ...image })) : [];
 
     const categoryHint = ACH_CATS.join(", ");
+    // Matn qaysi alifboda ekanini taxmin qilamiz (yozuvda saqlangan boʻlsa, shuni olamiz).
+    const script = value.script || Alifbo.guess(`${value.title || ""} ${value.summary || ""} ${value.body || ""}`);
 
     return `<h1>${existing ? "Yutuqni tahrirlash" : "Yangi yutuq"}</h1>
       <!-- novalidate: brauzerning inglizcha xabarlari oʻrniga oʻzimizning oʻzbekcha xabarlar chiqadi. -->
@@ -103,6 +105,19 @@ const AchievementsView = {
             ${UI.field({ name: "location", label: "Joy (ixtiyoriy)", value: value.location })}
           </div>
           ${UI.field({ name: "url", label: "Tashqi havola (ixtiyoriy)", value: value.url, placeholder: "https://...", hint: "Loyiha, tashkilot yoki manba sahifasi." })}
+        </fieldset>
+
+        <fieldset>
+          <legend>Til va alifbo</legend>
+          ${UI.select({
+            name: "script",
+            label: "Matn qaysi tilda yozilgan?",
+            value: script,
+            items: Alifbo.options(),
+            hint: "Rus yoki ingliz matni tegilinmaydi. Kirill avtomatik lotinga oʻgiriladi.",
+          })}
+          <p class="sb" style="flex-wrap:wrap"><button class="btn g" type="button" data-alifbo>Aylantirish</button></p>
+          <p class="hint">Tugma matnni yangi harflarga oʻtkazadi. Saqlash siz bosgandan keyin boʻladi.</p>
         </fieldset>
 
         <fieldset>
@@ -223,6 +238,23 @@ const AchievementsView = {
       UI.message("Rasmlar yuklandi. Saqlashni unutmang.", "ok");
     };
 
+    // Alifbo: tanlangan tilga qarab matnni yangi harflarga oʻtkazadi.
+    const convertButton = $("[data-alifbo]", form);
+    if (convertButton) {
+      convertButton.onclick = () => {
+        const mode = form.script.value;
+        if (mode === "rus") {
+          UI.message("Rus yoki ingliz matni tanlangan: matn tegilmadi.", "warn");
+          return;
+        }
+        const count = Alifbo.convertFields(form, mode, ["title", "summary", "category", "organization", "location", "body"]);
+        UI.message(
+          count ? `Matn yangi alifboga oʻtkazildi (${count} maydon). Tekshirib, saqlang.` : "Oʻzgartirish kerak boʻlgan harf topilmadi.",
+          count ? "ok" : ""
+        );
+      };
+    }
+
     // Saqlash.
     form.onsubmit = async (event) => {
       event.preventDefault();
@@ -265,6 +297,7 @@ const AchievementsView = {
           alt: String(image.alt || "").trim() || title,
         })),
         status: ["draft", "published", "hidden"].includes(data.status) ? data.status : "draft",
+        script: ["lotin", "kirill", "rus"].includes(data.script) ? data.script : "lotin",
         order: Number(data.order) || 0,
         createdAt: (previous && previous.createdAt) || now,
         updatedAt: now,
