@@ -57,9 +57,9 @@
   {
     "id": "xaruki-murakami-norveg-ormoni-pfnk",
     "type": "kitob",
-    "title": "Харуки Мураками - Норвег ўрмони",
+    "title": "Xaruki Murakami - Norveg örmoni",
     "date": "2025-07-28",
-    "excerpt": "Яна бир китоб - янги бир хайот…",
+    "excerpt": "Yana bir kitob - yangi bir xayot…",
     "category": "Kitob",
     "tags": [
       "roman",
@@ -67,9 +67,10 @@
       "haruki murakami"
     ],
     "author": "Haruki Murakami",
-    "status": "O'qidim",
+    "status": "Öqidim",
     "cover": "images/mxj0p9i1kvtq-photo-2026-12-08-15-16-58.jpg",
-    "body": "Харуки Муракамининг «Норвег ўрмони» (1987) романи муаллифга жаҳон миқёсида шуҳрат келтирган, 1960-йиллар охиридаги Токио талабалари ҳаёти, ёшлик изтироблари ва мураккаб руҳий кечинмалар ҳақидаги чуқур психологик асардир. Воқеалар 37 ёшли Тору Ватанабэнинг «The Beatles» гуруҳининг «Norwegian Wood» қўшиғини эшитиб, 18 йил аввалги талабалик хотираларига қайтиши билан бошланади.",
+    "body": "Xaruki Murakamining «Norveg örmoni» (1987) romani muallifga jahon miqyosida şuhrat keltirgan, 1960-yillar oxiridagi Tokio talabalari hayoti, yoşlik iztiroblari va murakkab ruhiy keçinmalar haqidagi çuqur psixologik asardir. Voqealar 37 yoşli Toru Vatanabening «The Beatles» guruhining «Norwegian Wood» qöşiğini eşitib, 18 yil avvalgi talabalik xotiralariga qaytişi bilan boşlanadi.",
+    "script": "kirill",
     "featured": false,
     "draft": false
   },
