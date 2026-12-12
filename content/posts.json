@@ -307,16 +307,17 @@
     "type": "kitob",
     "title": "Harvard metodi",
     "date": "2026-11-16",
-    "excerpt": "O’z ustida ishlash, intizom va tartibli bo’lishga undovchi kitob.",
-    "category": "Shaxsiy rivojlanish, intizom",
+    "excerpt": "Öz ustida işlaş, intizom va tartibli bölişga undovçi kitob.",
+    "category": "Şaxsiy rivojlaniş, intizom",
     "tags": [
-      "shaxsiy rivojlanish",
+      "şaxsiy rivojlaniş",
       "intizom"
     ],
     "author": "Vey Syuin",
-    "status": "Oʻqidim",
+    "status": "Öqidim",
     "cover": "images/mwq1a9ts-img-5113.jpg",
-    "body": "«Buyuk ishlarni amalga oshrishning\nyagona yo'li o'z ishingni sevishdir.\nAgar uni hali topmagan bo'lsangiz,\nizlashdan to'xtamang.\nAslo taslim bo'lmang!»\n— Stive Jobs.\n\n",
+    "body": "«Buyuk işlarni amalga oşrişning\nyagona yöli öz işingni sevişdir.\nAgar uni hali topmagan bölsangiz,\nizlaşdan töxtamang.\nAslo taslim bölmang!»\n— Stive Jobs.\n\n",
+    "script": "lotin",
     "featured": true,
     "draft": false
   }
