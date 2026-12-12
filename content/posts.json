@@ -167,17 +167,18 @@
   {
     "id": "17-yoshim-13v3",
     "type": "sher",
-    "title": "17 yoshim!",
+    "title": "17 yoşim!",
     "date": "2026-08-09",
-    "excerpt": "Ўзи аслида қотган менинг бошим, Бе намоз ўтибди 17 ёшим...",
-    "category": "She’r",
+    "excerpt": "Özi aslida qotgan mening boşim, Be namoz ötibdi 17 yoşim...",
+    "category": "Şe’r",
     "tags": [
-      "sher"
+      "şer"
     ],
     "author": "Ja'far ibn Jurabek",
     "status": "",
     "cover": "",
-    "body": "Ўзи аслида қотган менинг бошим,\nБе намоз ўтибди 17 ёшим.\nДунё дарди деб унутимми сени, Роббим,\nКечир мани, билиб-билмай қилган гуноҳим.\n\nАтрофимда айланар дўсту ёронлар,\nЙиқитишга шайланар, пойлаб зур онлар.\nҚўрқмайман, сезаман — душман эмас яқиним,\nБир кун келиб ютар ўзимнинг иним.\n\nПушаймонман, қиларман такрор-такрор афсус,\nҲар хатомдан қолар юракда бир из.\nҚанча узоқ кетмай, йўлингга қайтаман,\nРоббим, Сенга қайтиб, бошимни эгаман.",
+    "body": "Özi aslida qotgan mening boşim,\nBe namoz ötibdi 17 yoşim.\nDunyo dardi deb unutimmi seni, Robbim,\nKeçir mani, bilib-bilmay qilgan gunohim.\n\nAtrofimda aylanar döstu yoronlar,\nYiqitişga şaylanar, poylab zur onlar.\nQörqmayman, sezaman — duşman emas yaqinim,\nBir kun kelib yutar özimning inim.\n\nPuşaymonman, qilarman takror-takror afsus,\nHar xatomdan qolar yurakda bir iz.\nQança uzoq ketmay, yölingga qaytaman,\nRobbim, Senga qaytib, boşimni egaman.",
+    "script": "kirill",
     "featured": false,
     "draft": false
   },
