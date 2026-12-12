@@ -76,9 +76,9 @@
   {
     "id": "xaruki-murakami-tun-zulmati-ortida-noju",
     "type": "kitob",
-    "title": "Харуки Мураками - Тун Зулмати Ортида",
+    "title": "Xaruki Murakami - Tun Zulmati Ortida",
     "date": "2025-12-01",
-    "excerpt": "Йанги китоб - йанги бир дунё…v",
+    "excerpt": "Yangi kitob - yangi bir dunyo…v",
     "category": "Kitob",
     "tags": [
       "roman",
@@ -86,9 +86,10 @@
       "haruki murakami"
     ],
     "author": "Haruki Murakami",
-    "status": "O'qidim",
+    "status": "Öqidim",
     "cover": "images/mxj0nl45vs7l-photo-2026-12-08-15-13-40.jpg",
-    "body": "Харуки Муракамининг «Тун зулмати ортида» асари Токиодаги бир тун давомида (соат 23:56 дан 06:52 гача) содир бўладиган сирли ва психологик воқеаларни тасвирловчи романдир. Асарда опа-сингил Мари ва Эри Асайларнинг бир-биридан узоқлашган ҳаёти ҳамда тунги шаҳардаги тасодифий учрашувлар параллел равишда ҳикоя қилинади.",
+    "body": "Xaruki Murakamining «Tun zulmati ortida» asari Tokiodagi bir tun davomida (soat 23:56 dan 06:52 gaça) sodir böladigan sirli va psixologik voqealarni tasvirlovçi romandir. Asarda opa-singil Mari va Eri Asaylarning bir-biridan uzoqlaşgan hayoti hamda tungi şahardagi tasodifiy uçraşuvlar parallel ravişda hikoya qilinadi.",
+    "script": "kirill",
     "featured": false,
     "draft": false
   },
