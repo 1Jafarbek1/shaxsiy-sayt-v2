@@ -1,5 +1,24 @@
 [
   {
+    "id": "hokimiyatning-48-qoidasi-robert-grin-bhd0",
+    "type": "kitob",
+    "title": "Hokimiyatning 48 qoidasi - Robert Grin",
+    "date": "2025-08-11",
+    "excerpt": "Kitobning asl mohiyati quyidagiça, kitob insoniyatning 3000 yillik tarixi, siyosat, harbiy strategiya va psixologiya tajribalariga asoslangan holda hokimiyatga erişiş, uni saqlab qoliş va atrofdagilarning manipulyatsiyalaridan himoyalaniş usullarini tahlil qiladi.",
+    "category": "Şaxsiy rivojlaniş, intizom",
+    "tags": [
+      "şaxsiy rivojlaniş",
+      "intizom"
+    ],
+    "author": "Robert Grin",
+    "status": "Öqidim",
+    "cover": "images/mxm1bferndju-photo-2026-12-13-20-58-39.jpg",
+    "body": "Kitobning asl mohiyati quyidagiça, kitob insoniyatning 3000 yillik tarixi, siyosat, harbiy strategiya va psixologiya tajribalariga asoslangan holda hokimiyatga erişiş, uni saqlab qoliş va atrofdagilarning manipulyatsiyalaridan himoyalaniş usullarini tahlil qiladi. Muallif Nikkolo Makiavelli, Sun-Szi, Karl fon Klauzevits kabi mutafakkirlar hamda Yuliy Sezar, qirol Lyudovik XIV, Napoleon kabi tarixiy şaxslarning hayotiy misollaridan foydalangan. Kitobning tuzilişi har bir qoida alohida bobda yoritilgan bölib, unda qoidaning taʼrifi, tarixda unga amal qilingan yoki buzilgan holatlar va amaliy xulosalar keltiriladi.",
+    "script": "lotin",
+    "featured": false,
+    "draft": false
+  },
+  {
     "id": "ozimni-yuqotgan-kecha-9fkj",
     "type": "sher",
     "title": "Özimni yuqotgan keça...",
