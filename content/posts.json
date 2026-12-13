@@ -1,5 +1,24 @@
 [
   {
+    "id": "1984-jorj-oruell-mmrp",
+    "type": "kitob",
+    "title": "1984 - Jorj Oruell",
+    "date": "2025-03-23",
+    "excerpt": "Baʼzi kitoblar şunçaki öqiladi, baʼzilari esa dunyoqaraşingizni butkul özgartirib yuboradi. Ingliz yozuvçisi Jorj Oruell (asl ismi Erik Artur Bler) tomonidan 1949-yilda naşr etilgan «1984» romani ana şunday asarlardan biridir.",
+    "category": "roman",
+    "tags": [
+      "roman",
+      "jorj oruell"
+    ],
+    "author": "Jorj Oruell",
+    "status": "Öqidim",
+    "cover": "images/mxm1mlt726a0-photo-2026-12-13-20-58-42.jpg",
+    "body": "Baʼzi kitoblar şunçaki öqiladi, baʼzilari esa dunyoqaraşingizni butkul özgartirib yuboradi. Ingliz yozuvçisi Jorj Oruell (asl ismi Erik Artur Bler) tomonidan 1949-yilda naşr etilgan «1984» romani ana şunday asarlardan biridir.\nRomanning boş qahramoni Uinston Smit — Haqiqat vazirligida işlaydigan oddiy xodim. Uning vazifasi ötmişdagi gazeta va hujjatlarni partiyaning bugungi manfaatlariga moslab qayta yoziş. Biroq Uinstonning içida tizimga nisbatan şubha uyğonadi. U yaşirinça kundalik tuta boşlaydi va özi kabi erkinlikni istagan Juliya ismli qiz bilan tanişadi.",
+    "script": "lotin",
+    "featured": false,
+    "draft": false
+  },
+  {
     "id": "stiv-jobs-uolter-ayzekson-ijwa",
     "type": "kitob",
     "title": "Stiv Jobs - Uolter Ayzekson",
