@@ -1,5 +1,23 @@
 [
   {
+    "id": "stiv-jobs-uolter-ayzekson-ijwa",
+    "type": "kitob",
+    "title": "Stiv Jobs - Uolter Ayzekson",
+    "date": "2024-06-17",
+    "excerpt": "Kitobning yaratilişi quyidagiça keçgan, muallif Jobs bilan 40 dan ortiq suhbat, şuningdek, uning oilasi, döstlari, hamkasblari va raqiblari bilan 100 dan ziyod intervyular asosida qariyb uç yil işlagan.",
+    "category": "biografiya",
+    "tags": [
+      "biografiya"
+    ],
+    "author": "Uolter Ayzekson",
+    "status": "Öqidim",
+    "cover": "images/mxm1hbaed7vj-photo-2026-12-13-20-58-40.jpg",
+    "body": "Kitobning yaratilişi quyidagiça keçgan, muallif Jobs bilan 40 dan ortiq suhbat, şuningdek, uning oilasi, döstlari, hamkasblari va raqiblari bilan 100 dan ziyod intervyular asosida qariyb uç yil işlagan. Kitobda Jobsning bolaligi, asrab olinişi va öqişni taşlagan davri şuningdek Applega asos solinişi, kompaniyadan çetlatilişi, NeXT va Pixar davrlari hamda Applega qaytişi. Kitobdan raqamli tehnologiyaning şaxsiy kompyuterlar, animatsion filmlar, musiqa bozori, smartfon va planşetlar yönalişidagi tub özgarişlarni öqişingiz mumkin.",
+    "script": "lotin",
+    "featured": false,
+    "draft": false
+  },
+  {
     "id": "hokimiyatning-48-qoidasi-robert-grin-bhd0",
     "type": "kitob",
     "title": "Hokimiyatning 48 qoidasi - Robert Grin",
