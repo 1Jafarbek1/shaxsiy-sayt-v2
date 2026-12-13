@@ -1,5 +1,23 @@
 [
   {
+    "id": "ochlik-knut-hamsun-p1h2",
+    "type": "kitob",
+    "title": "Ochlik - Knut Hamsun",
+    "date": "2025-06-01",
+    "excerpt": "Inson och qolganida uning ichida nimalar sodir boʻladi? Jismoniy ogʻriq ruhiyatni qay darajada oʻzgartirib yuborishi mumkin? 1920-yilda adabiyot boʻyicha Nobel mukofotiga sazovor boʻlgan norveg yozuvchisi Knut Hamsunning 1890-yilda nashr etilgan «Ochlik» (Sult) romani aynan shu savollarga javob izlaydi.",
+    "category": "roman",
+    "tags": [
+      "roman"
+    ],
+    "author": "Knut Hamsun",
+    "status": "O'qidim",
+    "cover": "images/mxm1ozjn6sy6-photo-2026-12-13-20-58-43.jpg",
+    "body": "Inson och qolganida uning ichida nimalar sodir boʻladi? Jismoniy ogʻriq ruhiyatni qay darajada oʻzgartirib yuborishi mumkin? 1920-yilda adabiyot boʻyicha Nobel mukofotiga sazovor boʻlgan norveg yozuvchisi Knut Hamsunning 1890-yilda nashr etilgan «Ochlik» (Sult) romani aynan shu savollarga javob izlaydi. Roman voqealari XIX asr oxiridagi Kristianiya (hozirgi Oslo) shahri koʻchalarida kechadi. Asar qahramoni — ismi ham oshkor etilmagan yosh va qashshoq yozuvchi. U maqolalarini mahalliy gazetalarga sotish orqali kun kechirishga urinadi, biroq koʻpincha omadsizlikka uchraydi.",
+    "script": "lotin",
+    "featured": false,
+    "draft": false
+  },
+  {
     "id": "1984-jorj-oruell-mmrp",
     "type": "kitob",
     "title": "1984 - Jorj Oruell",
