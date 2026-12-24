@@ -13,33 +13,80 @@ const AchievementsView = {
   /* ---------- Roʻyxat ---------- */
 
   list() {
-    const items = [...AdminApp.achievements].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    const rows = items.length
-      ? items
-          .map(
-            (item) => `<div class="adm">
-              <span>
-                <strong>${esc(item.title)}</strong><br>
-                <span class="d">${esc([fmt(item.date), item.category, item.organization].filter(Boolean).join(" · "))}</span><br>
-                <span class="badge ${item.status === "published" ? "on" : "off"}">${esc(UI.statusLabel(item.status))}</span>
-                ${item.order ? `<span class="d">Tartib: ${esc(item.order)}</span>` : ""}
-              </span>
-              <span class="row-actions">
-                ${item.status === "published" ? `<a class="btn g sm" href="../yutuqlar/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Köriş</a>` : ""}
-                <button class="btn g sm" type="button" data-edit="${esc(item.id)}">Tahrirlaş</button>
-                <button class="btn g r sm" type="button" data-delete="${esc(item.id)}">Öçiriş</button>
-              </span>
-            </div>`
-          )
-          .join("")
-      : '<div class="note">Hozirça yutuq qöşilmagan. “Yangi yutuq” tugmasi bilan boşlang.</div>';
-
     return `<h1>Yutuqlar</h1>
       <p class="muted">Bu yozuvlar saytning <a href="../yutuqlar" target="_blank" rel="noopener">/yutuqlar</a> sahifasida körinadi.</p>
       <p class="sb" style="flex-wrap:wrap"><button class="btn" type="button" data-new>Yangi yutuq</button></p>
       ${UI.msgSlot()}
-      <h2>Yozuvlar (${items.length})</h2>
-      ${rows}`;
+      ${UI.searchBox({ value: AdminApp.state.q.achievements, placeholder: "Sarlavha, matn, sana yoki taşkilot…" })}
+      <h2 id="ach-count">${AchievementsView.countText()}</h2>
+      <div id="ach-rows">${AchievementsView.rows()}</div>`;
+  },
+
+  // Qidiruv soʻziga mos yozuvlar. Sarlavha, matn, sana, kategoriya va taşkilot tekshiriladi.
+  filtered() {
+    const query = AdminApp.state.q.achievements;
+    const items = [...AdminApp.achievements].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    return items.filter((item) =>
+      UI.matches(query, [
+        item.title, item.summary, item.body, item.category, item.organization, item.location,
+        item.date, fmt(item.date), UI.statusLabel(item.status),
+      ])
+    );
+  },
+
+  // Sarlavhadagi son: qidiruv boʻsh boʻlsa umumiy son, boʻlmasa topilganlar soni.
+  countText() {
+    const all = AdminApp.achievements.length;
+    return AdminApp.state.q.achievements.trim()
+      ? `Topilgan yozuvlar: ${AchievementsView.filtered().length} / ${all}`
+      : `Yozuvlar (${all})`;
+  },
+
+  // Roʻyxat qatorlari. Qidiruv oʻzgarganda faqat shu qism qayta chiziladi.
+  rows() {
+    const items = AchievementsView.filtered();
+    if (!items.length) {
+      return AdminApp.achievements.length
+        ? UI.noResults(AdminApp.state.q.achievements)
+        : '<div class="note">Hozirça yutuq qöşilmagan. “Yangi yutuq” tugmasi bilan boşlang.</div>';
+    }
+    return items
+      .map(
+        (item) => `<div class="adm">
+          <span>
+            <strong>${esc(item.title)}</strong><br>
+            <span class="d">${esc([fmt(item.date), item.category, item.organization].filter(Boolean).join(" · "))}</span><br>
+            <span class="badge ${item.status === "published" ? "on" : "off"}">${esc(UI.statusLabel(item.status))}</span>
+            ${item.order ? `<span class="d">Tartib: ${esc(item.order)}</span>` : ""}
+          </span>
+          <span class="row-actions">
+            ${item.status === "published" ? `<a class="btn g sm" href="../yutuqlar/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Köriş</a>` : ""}
+            <button class="btn g sm" type="button" data-edit="${esc(item.id)}">Tahrirlaş</button>
+            <button class="btn g r sm" type="button" data-delete="${esc(item.id)}">Öçiriş</button>
+          </span>
+        </div>`
+      )
+      .join("");
+  },
+
+  // Roʻyxat qatorlaridagi tugmalar (qidiruvdan keyin qayta ulanadi).
+  bindRows() {
+    $$("[data-edit]").forEach((button) => {
+      button.onclick = () => AdminApp.go("ach-editor", { id: button.dataset.edit });
+    });
+    $$("[data-delete]").forEach((button) => {
+      button.onclick = async () => {
+        if (!UI.confirm("Bu yutuq butunlay öçirilsinmi?")) return;
+        UI.message("Öçirilmoqda…");
+        try {
+          AdminApp.achievements = AdminApp.achievements.filter((item) => item.id !== button.dataset.delete);
+          await Store.write("content/achievements.json", AdminApp.achievements, "Yutuq öçirildi");
+          AdminApp.go("achievements", {}, "Yutuq öçirildi.", "ok");
+        } catch (error) {
+          UI.message("Öçirib bölmadi: " + Store.friendlyError(error), "warn");
+        }
+      };
+    });
   },
 
   /* ---------- Tahrirlash formasi ---------- */
@@ -187,24 +234,24 @@ const AchievementsView = {
     const form = document.getElementById("ach-form");
 
     // Roʻyxat tugmalari.
-    $$("[data-edit]").forEach((button) => {
-      button.onclick = () => AdminApp.go("ach-editor", { id: button.dataset.edit });
-    });
-    $$("[data-delete]").forEach((button) => {
-      button.onclick = async () => {
-        if (!UI.confirm("Bu yutuq butunlay öçirilsinmi?")) return;
-        UI.message("Öçirilmoqda…");
-        try {
-          AdminApp.achievements = AdminApp.achievements.filter((item) => item.id !== button.dataset.delete);
-          await Store.write("content/achievements.json", AdminApp.achievements, "Yutuq öçirildi");
-          AdminApp.go("achievements", {}, "Yutuq öçirildi.", "ok");
-        } catch (error) {
-          UI.message("Öçirib bölmadi: " + Store.friendlyError(error), "warn");
-        }
-      };
-    });
+    AchievementsView.bindRows();
     const newButton = document.querySelector("[data-new]");
     if (newButton) newButton.onclick = () => AdminApp.go("ach-editor", { id: null });
+
+    // Qidiruv: yozilgan soʻzga qarab roʻyxatni darhol filtrlaydi.
+    const search = $("[data-search]");
+    if (search) {
+      search.oninput = () => {
+        AdminApp.state.q.achievements = search.value;
+        const box = $("#ach-rows");
+        if (box) {
+          box.innerHTML = AchievementsView.rows();
+          AchievementsView.bindRows();
+        }
+        const count = $("#ach-count");
+        if (count) count.textContent = AchievementsView.countText();
+      };
+    }
 
     if (!form) return;
 

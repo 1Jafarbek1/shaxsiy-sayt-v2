@@ -13,33 +13,80 @@ const ActivityView = {
   /* ---------- Roʻyxat ---------- */
 
   list() {
-    const items = [...AdminApp.activity].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    const rows = items.length
-      ? items
-          .map(
-            (item) => `<div class="adm">
-              <span>
-                <strong>${esc(item.title)}</strong><br>
-                <span class="d">${esc([fmt(item.date), item.category, item.organization].filter(Boolean).join(" · "))}</span><br>
-                <span class="badge ${item.status === "published" ? "on" : "off"}">${esc(UI.statusLabel(item.status))}</span>
-                ${item.order ? `<span class="d">Tartib: ${esc(item.order)}</span>` : ""}
-              </span>
-              <span class="row-actions">
-                ${item.status === "published" ? `<a class="btn g sm" href="../faollik/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Köriş</a>` : ""}
-                <button class="btn g sm" type="button" data-edit="${esc(item.id)}">Tahrirlaş</button>
-                <button class="btn g r sm" type="button" data-delete="${esc(item.id)}">Öçiriş</button>
-              </span>
-            </div>`
-          )
-          .join("")
-      : '<div class="note">Hozirça yozuv qöşilmagan. “Yangi yozuv” tugmasi bilan boşlang.</div>';
-
     return `<h1>Ijtimoiy faollik</h1>
       <p class="muted">Bu yozuvlar saytning <a href="../faollik" target="_blank" rel="noopener">/faollik</a> sahifasida körinadi.</p>
       <p class="sb" style="flex-wrap:wrap"><button class="btn" type="button" data-new>Yangi yozuv</button></p>
       ${UI.msgSlot()}
-      <h2>Yozuvlar (${items.length})</h2>
-      ${rows}`;
+      ${UI.searchBox({ value: AdminApp.state.q.activity, placeholder: "Sarlavha, matn, sana yoki taşkilot…" })}
+      <h2 id="act-count">${ActivityView.countText()}</h2>
+      <div id="act-rows">${ActivityView.rows()}</div>`;
+  },
+
+  // Qidiruv soʻziga mos yozuvlar. Sarlavha, matn, sana, kategoriya va taşkilot tekshiriladi.
+  filtered() {
+    const query = AdminApp.state.q.activity;
+    const items = [...AdminApp.activity].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    return items.filter((item) =>
+      UI.matches(query, [
+        item.title, item.summary, item.body, item.category, item.organization, item.location,
+        item.date, fmt(item.date), UI.statusLabel(item.status),
+      ])
+    );
+  },
+
+  // Sarlavhadagi son: qidiruv boʻsh boʻlsa umumiy son, boʻlmasa topilganlar soni.
+  countText() {
+    const all = AdminApp.activity.length;
+    return AdminApp.state.q.activity.trim()
+      ? `Topilgan yozuvlar: ${ActivityView.filtered().length} / ${all}`
+      : `Yozuvlar (${all})`;
+  },
+
+  // Roʻyxat qatorlari. Qidiruv oʻzgarganda faqat shu qism qayta chiziladi.
+  rows() {
+    const items = ActivityView.filtered();
+    if (!items.length) {
+      return AdminApp.activity.length
+        ? UI.noResults(AdminApp.state.q.activity)
+        : '<div class="note">Hozirça yozuv qöşilmagan. “Yangi yozuv” tugmasi bilan boşlang.</div>';
+    }
+    return items
+      .map(
+        (item) => `<div class="adm">
+          <span>
+            <strong>${esc(item.title)}</strong><br>
+            <span class="d">${esc([fmt(item.date), item.category, item.organization].filter(Boolean).join(" · "))}</span><br>
+            <span class="badge ${item.status === "published" ? "on" : "off"}">${esc(UI.statusLabel(item.status))}</span>
+            ${item.order ? `<span class="d">Tartib: ${esc(item.order)}</span>` : ""}
+          </span>
+          <span class="row-actions">
+            ${item.status === "published" ? `<a class="btn g sm" href="../faollik/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Köriş</a>` : ""}
+            <button class="btn g sm" type="button" data-edit="${esc(item.id)}">Tahrirlaş</button>
+            <button class="btn g r sm" type="button" data-delete="${esc(item.id)}">Öçiriş</button>
+          </span>
+        </div>`
+      )
+      .join("");
+  },
+
+  // Roʻyxat qatorlaridagi tugmalar (qidiruvdan keyin qayta ulanadi).
+  bindRows() {
+    $$("[data-edit]").forEach((button) => {
+      button.onclick = () => AdminApp.go("act-editor", { id: button.dataset.edit });
+    });
+    $$("[data-delete]").forEach((button) => {
+      button.onclick = async () => {
+        if (!UI.confirm("Bu yozuv butunlay öçirilsinmi?")) return;
+        UI.message("Öçirilmoqda…");
+        try {
+          AdminApp.activity = AdminApp.activity.filter((item) => item.id !== button.dataset.delete);
+          await Store.write("content/activity.json", AdminApp.activity, "Ijtimoiy faollik yozuvi öçirildi");
+          AdminApp.go("activity", {}, "Yozuv öçirildi.", "ok");
+        } catch (error) {
+          UI.message("Öçirib bölmadi: " + Store.friendlyError(error), "warn");
+        }
+      };
+    });
   },
 
   /* ---------- Tahrirlash formasi ---------- */
@@ -187,24 +234,24 @@ const ActivityView = {
     const form = document.getElementById("act-form");
 
     // Roʻyxat tugmalari.
-    $$("[data-edit]").forEach((button) => {
-      button.onclick = () => AdminApp.go("act-editor", { id: button.dataset.edit });
-    });
-    $$("[data-delete]").forEach((button) => {
-      button.onclick = async () => {
-        if (!UI.confirm("Bu yozuv butunlay öçirilsinmi?")) return;
-        UI.message("Öçirilmoqda…");
-        try {
-          AdminApp.activity = AdminApp.activity.filter((item) => item.id !== button.dataset.delete);
-          await Store.write("content/activity.json", AdminApp.activity, "Ijtimoiy faollik yozuvi öçirildi");
-          AdminApp.go("activity", {}, "Yozuv öçirildi.", "ok");
-        } catch (error) {
-          UI.message("Öçirib bölmadi: " + Store.friendlyError(error), "warn");
-        }
-      };
-    });
+    ActivityView.bindRows();
     const newButton = document.querySelector("[data-new]");
     if (newButton) newButton.onclick = () => AdminApp.go("act-editor", { id: null });
+
+    // Qidiruv: yozilgan soʻzga qarab roʻyxatni darhol filtrlaydi.
+    const search = $("[data-search]");
+    if (search) {
+      search.oninput = () => {
+        AdminApp.state.q.activity = search.value;
+        const box = $("#act-rows");
+        if (box) {
+          box.innerHTML = ActivityView.rows();
+          ActivityView.bindRows();
+        }
+        const count = $("#act-count");
+        if (count) count.textContent = ActivityView.countText();
+      };
+    }
 
     if (!form) return;
 

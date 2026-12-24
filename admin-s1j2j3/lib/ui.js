@@ -79,6 +79,30 @@ const UI = {
     });
   },
 
+  /* ---------- Roʻyxat qidiruvi ---------- */
+
+  // Qidiruv maydoni. Yozilgan soʻz roʻyxatni darhol filtrlaydi.
+  searchBox(options = {}) {
+    const { value = "", placeholder = "Qidiruv…" } = options;
+    return `<label class="adm-search">Qidiruv
+      <input type="search" data-search value="${esc(value)}" placeholder="${esc(placeholder)}" autocomplete="off">
+    </label>`;
+  },
+
+  // Yozuv qidiruv soʻziga mos keladimi? Maydonlarning istalganida soʻz uchrasa — ha.
+  // norm() eski va yangi harflarni, kirillni bir xil koʻrinishga keltiradi.
+  matches(query, fields) {
+    const terms = searchTerms(query);
+    if (!terms.length) return true;
+    const haystack = norm(fields.filter(Boolean).join(" "));
+    return terms.every((term) => haystack.includes(term));
+  },
+
+  // Qidiruv heç narsa topmasa chiqadigan xabar.
+  noResults(query) {
+    return `<div class="note">“${esc(String(query).trim())}” boʻyicha heç narsa topilmadi. Boshqa soʻz bilan urinib köring.</div>`;
+  },
+
   /* ---------- Yordamchi funksiyalar ---------- */
 
   // Sarlavhadan xavfsiz manzil nomi yasaydi: "Yangi yutuq!" -> "yangi-yutuq".

@@ -6,29 +6,64 @@ const PostsView = {
   /* ---------- Roʻyxat ---------- */
 
   list() {
-    const posts = [...AdminApp.posts].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    const rows = posts.length
-      ? posts
-          .map(
-            (post) => `<div class="adm">
-              <span>
-                <strong>${esc(post.title)}</strong><br>
-                <span class="d">${esc([TYPES[post.type] && TYPES[post.type].one, post.category, fmt(post.date), post.draft ? "qoralama" : "eʼlon qilingan"].filter(Boolean).join(", "))}</span>
-              </span>
-              <span class="row-actions">
-                ${post.draft ? "" : `<a class="btn g sm" href="../${TYPES[post.type] ? TYPES[post.type].sec : "maqolalar"}/${encodeURIComponent(post.id)}" target="_blank" rel="noopener">Köriş</a>`}
-                <button class="btn g sm" type="button" data-edit="${esc(post.id)}">Tahrirlaş</button>
-              </span>
-            </div>`
-          )
-          .join("")
-      : '<div class="note">Hozirça yozuv yöq. “Yangi yozuv” tugmasi bilan boşlang.</div>';
-
     return `<h1>Maqolalar va boşqa yozuvlar</h1>
       <p class="sb" style="flex-wrap:wrap"><button class="btn" type="button" data-new>Yangi yozuv</button></p>
       ${UI.msgSlot()}
-      <h2>Yozuvlar (${posts.length})</h2>
-      ${rows}`;
+      ${UI.searchBox({ value: AdminApp.state.q.posts, placeholder: "Sarlavha, matn, sana yoki teg…" })}
+      <h2 id="posts-count">${PostsView.countText()}</h2>
+      <div id="posts-rows">${PostsView.rows()}</div>`;
+  },
+
+  // Qidiruv soʻziga mos yozuvlar. Sarlavha, matn, sana, kategoriya va teglar tekshiriladi.
+  filtered() {
+    const query = AdminApp.state.q.posts;
+    const posts = [...AdminApp.posts].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    return posts.filter((post) =>
+      UI.matches(query, [
+        post.title, post.excerpt, post.body, post.category, post.author, post.status,
+        (post.tags || []).join(" "), post.date, fmt(post.date),
+        post.draft ? "qoralama" : "eʼlon qilingan",
+      ])
+    );
+  },
+
+  // Sarlavhadagi son: qidiruv boʻsh boʻlsa umumiy son, boʻlmasa topilganlar soni.
+  countText() {
+    const all = AdminApp.posts.length;
+    return AdminApp.state.q.posts.trim()
+      ? `Topilgan yozuvlar: ${PostsView.filtered().length} / ${all}`
+      : `Yozuvlar (${all})`;
+  },
+
+  // Roʻyxat qatorlari. Qidiruv oʻzgarganda faqat shu qism qayta chiziladi.
+  rows() {
+    const posts = PostsView.filtered();
+    if (!posts.length) {
+      return AdminApp.posts.length
+        ? UI.noResults(AdminApp.state.q.posts)
+        : '<div class="note">Hozirça yozuv yöq. “Yangi yozuv” tugmasi bilan boşlang.</div>';
+    }
+    return posts
+      .map(
+        (post) => `<div class="adm">
+          <span>
+            <strong>${esc(post.title)}</strong><br>
+            <span class="d">${esc([TYPES[post.type] && TYPES[post.type].one, post.category, fmt(post.date), post.draft ? "qoralama" : "eʼlon qilingan"].filter(Boolean).join(", "))}</span>
+          </span>
+          <span class="row-actions">
+            ${post.draft ? "" : `<a class="btn g sm" href="../${TYPES[post.type] ? TYPES[post.type].sec : "maqolalar"}/${encodeURIComponent(post.id)}" target="_blank" rel="noopener">Köriş</a>`}
+            <button class="btn g sm" type="button" data-edit="${esc(post.id)}">Tahrirlaş</button>
+          </span>
+        </div>`
+      )
+      .join("");
+  },
+
+  // Roʻyxatdagi “Tahrirlaş” tugmalari (qidiruvdan keyin qayta ulanadi).
+  bindRows() {
+    $$("[data-edit]").forEach((button) => {
+      button.onclick = () => AdminApp.go("post-editor", { id: button.dataset.edit });
+    });
   },
 
   /* ---------- Tahrirlash formasi ---------- */
@@ -117,11 +152,24 @@ const PostsView = {
     const form = document.getElementById("post-form");
 
     // Roʻyxatdagi tugmalar.
-    $$("[data-edit]").forEach((button) => {
-      button.onclick = () => AdminApp.go("post-editor", { id: button.dataset.edit });
-    });
+    PostsView.bindRows();
     const addButton = $("[data-new]");
     if (addButton) addButton.onclick = () => AdminApp.go("post-editor", { id: null });
+
+    // Qidiruv: yozilgan soʻzga qarab roʻyxatni darhol filtrlaydi.
+    const search = $("[data-search]");
+    if (search) {
+      search.oninput = () => {
+        AdminApp.state.q.posts = search.value;
+        const box = $("#posts-rows");
+        if (box) {
+          box.innerHTML = PostsView.rows();
+          PostsView.bindRows();
+        }
+        const count = $("#posts-count");
+        if (count) count.textContent = PostsView.countText();
+      };
+    }
 
     if (!form) return;
 

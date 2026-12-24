@@ -75,6 +75,9 @@ label{display:grid;gap:.3rem;font:500 .88rem var(--ui);color:var(--muted)}
 .form{display:grid;gap:1rem;max-width:42rem}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}.chk{display:flex;gap:.6rem;align-items:center;font:500 .95rem var(--ui);color:var(--text)}.chk input{width:auto}
 .sb{display:flex;gap:.75rem}.note{padding:1rem 1.2rem;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font:.95rem/1.6 var(--ui)}
 .adm{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line);font-family:var(--ui)}
+/* Panel roʻyxatlaridagi qidiruv maydoni. */
+.adm-search{display:grid;gap:.3rem;max-width:26rem;margin:0 0 .5rem;font:500 .88rem var(--ui);color:var(--muted)}
+.adm-search input{padding:.6rem .9rem}
 footer{border-top:1px solid var(--line);padding-block:2rem 3rem;color:var(--muted);font:.92rem var(--ui)}footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}footer a{color:var(--muted)}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 @media (max-width:46rem){body{font-size:1.04rem}#mb{display:grid}#th{margin-left:0}nav{display:none;width:100%;order:5;flex-direction:column;gap:.7rem;padding:.4rem 0 .6rem}header[data-open] nav{display:flex}.row{grid-template-columns:1fr}.brand{margin-right:auto}}

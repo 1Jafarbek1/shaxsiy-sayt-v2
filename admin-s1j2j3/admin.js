@@ -17,6 +17,7 @@ const AdminApp = {
     editingId: null,     // tahrirlanayotgan yozuv id si
     activityId: null,    // tahrirlanayotgan ijtimoiy faollik yozuvi id si
     achievementId: null, // tahrirlanayotgan yutuq id si
+    q: { posts: "", activity: "", achievements: "" }, // roʻyxatlardagi qidiruv soʻzlari
     serverInfo: { ok: false, configured: false }, // /api/admin holati
   },
 
