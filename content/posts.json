@@ -1,5 +1,25 @@
 [
   {
+    "id": "haruki-murakami-shamol-qoshigini-tingla-o0d1",
+    "type": "kitob",
+    "title": "Haruki Murakami - Şamol qöşiğini tingla",
+    "date": "2026-12-19",
+    "excerpt": "Xotirani kitob bilan muhrlaydigan kam sonli insonlardanman. Ayniqsa, yaqin insoningdan sevimli yozuvçing kitobini hadya sifatida qabul qiliş — özgaça tuyğu, manimça:)",
+    "category": "roman",
+    "tags": [
+      "roman",
+      "kitob",
+      "haruki murakami"
+    ],
+    "author": "Haruki Murakami",
+    "status": "Öqidim",
+    "cover": "images/my1ilro14hg2-photo-2026-12-24-17-03-34.jpg",
+    "body": "Xotirani kitob bilan muhrlaydigan kam sonli insonlardanman. Ayniqsa, yaqin insoningdan sevimli yozuvçing kitobini hadya sifatida qabul qiliş — özgaça tuyğu, manimça:)\n\nAsardagi voqealar kelsak 1970-yil 8-avgustdan 26-avgustgacha bo‘lgan qisqa oraliqda kechadi. Markazda 21 yoshli biologiya talabasi, uning «Kalamush» laqabli do‘sti, barman Jey, to‘rt barmoqli qiz va radioboshlovchi turadi. Murakami bu romanida «mukammal matn» degan tushunchaning o‘ziga shubha bilan qaraydi: qahramonning mulohazalari, o‘tmish qatlamlari va kundalik suhbatlar bir-biriga bo‘shliqlar orqali ulanadi.",
+    "script": "kirill",
+    "featured": false,
+    "draft": false
+  },
+  {
     "id": "aslida-sevgi-nima-shunchaki-sadoqatmi-yo-527z",
     "type": "maqola",
     "title": "Aslida sevgi nima? Şunçaki sadoqatmi yoki har lahza muhabbatni izhor etişmi?",
